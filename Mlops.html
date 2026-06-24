@@ -1,0 +1,1834 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI SaaS Engineer Roadmap — Production First (Refined)</title><style>
+  :root{
+    --bg:#EDEFF2;--card:#FFFFFF;--ink:#15181E;--muted:#5B626E;--line:#D5DAE1;
+    --pipe:#2B59FF;--pipe-soft:#E1E8FF;--ship:#0E9F8E;--warn:#C2410C;--optional:#9AA2AE;
+    --bg-soft:#F6F8FB;--bg-grad:radial-gradient(1200px 600px at 50% -200px,#E4EAFF 0%,transparent 60%);
+    --text2:#2A2F3A;--text3:#3A4150;
+    --radius:16px;--radius-sm:10px;
+    --shadow-sm:0 1px 2px rgba(20,30,60,.06),0 1px 3px rgba(20,30,60,.05);
+    --shadow-md:0 6px 18px -10px rgba(20,30,60,.28);
+    --shadow-lg:0 18px 44px -20px rgba(20,30,60,.40);
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html.dark{
+    --bg:#0E1116;--card:#171B22;--ink:#E8EBF0;--muted:#9BA3B0;--line:#262C36;
+    --pipe:#6E8BFF;--pipe-soft:#1C2540;--ship:#2DD4BF;--warn:#FB923C;--optional:#59626F;
+    --bg-soft:#1B202A;--bg-grad:radial-gradient(1200px 600px at 50% -200px,#16203C 0%,transparent 60%);
+    --text2:#C6CCD6;--text3:#AEB6C2;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 8px 22px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 22px 50px -22px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  .hero{padding:74px 0 36px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--pipe);font-weight:600}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.02;margin:14px 0 0;font-weight:800;letter-spacing:-0.025em}
+  .hero .bn{font-size:15px;color:var(--muted);margin:14px 0 0;font-weight:500}
+  .thesis{font-size:clamp(17px,2.4vw,20px);max-width:60ch;margin:22px 0 0;color:#2A2F3A}
+  .thesis b{color:var(--ink)}
+  .hint{font-family:var(--mono);font-size:12px;color:var(--pipe);margin:20px 0 0;letter-spacing:.04em}
+  .changed{margin:40px 0 8px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:12px;padding:22px 24px}
+  .changed h2{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin:0 0 14px;font-weight:600}
+  .changed ol{margin:0;padding-left:20px}
+  .changed li{margin:0 0 9px;font-size:15px}
+  .changed li:last-child{margin-bottom:0}
+  .changed b{font-weight:700}
+  .sec-label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:64px 0 0}
+  .sec-title{font-size:26px;font-weight:800;letter-spacing:-0.02em;margin:6px 0 0}
+  .sec-sub{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:62ch}
+  .pipe{position:relative;margin:34px 0 0;padding-left:46px}
+  .pipe::before{content:"";position:absolute;left:13px;top:8px;bottom:30px;width:2px;background:repeating-linear-gradient(var(--pipe) 0 8px,transparent 8px 16px);opacity:.9;animation:flow 1.2s linear infinite}
+  @keyframes flow{to{background-position:0 16px}}
+  @media (prefers-reduced-motion:reduce){.pipe::before{animation:none}}
+  .phase{position:relative;margin:0 0 22px}
+  .phase::before{content:"";position:absolute;left:-39px;top:26px;width:14px;height:14px;background:var(--card);border:3px solid var(--pipe);border-radius:50%;box-shadow:0 0 0 4px var(--bg)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;transition:transform .15s ease,box-shadow .15s ease}
+  .phase.has-lesson .card{cursor:pointer}
+  .phase.has-lesson .card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -16px rgba(20,30,60,.35)}
+  .phase-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .pnum{font-family:var(--mono);font-size:13px;color:var(--pipe);font-weight:700;letter-spacing:.06em}
+  .ptitle{font-size:20px;font-weight:700;letter-spacing:-0.01em;margin:0}
+  .phase.has-lesson .ptitle::after{content:"▸";color:var(--pipe);font-size:13px;margin-left:6px}
+  .phase.open .ptitle::after{content:"▾"}
+  .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .badge.new{background:#FFF1E8;color:var(--warn);border:1px solid #F4D3BF}
+  .badge.moved{background:var(--pipe-soft);color:var(--pipe);border:1px solid #C5D2FF}
+  .badge.ready{background:#E6F6F2;color:var(--ship);border:1px solid #BFE6DD}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+  .chip{font-family:var(--mono);font-size:12px;background:#F3F5F8;color:#3A4150;border:1px solid #E4E8EE;border-radius:7px;padding:4px 9px}
+  .meta{margin:15px 0 0;font-size:14.5px}
+  .meta .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:inline-block;width:74px;vertical-align:top}
+  .meta .goal{color:var(--ship);font-weight:600}
+  .meta .row{margin:0 0 4px}
+  .note{font-size:13.5px;color:var(--muted);margin:12px 0 0;font-style:italic}
+  .pdesc{font-size:14px;color:#2A2F3A;margin:14px 0 0;padding:12px 14px;background:#F6F8FB;border:1px solid #E4E8EE;border-left:3px solid var(--pipe);border-radius:8px;line-height:1.62}
+  .pdesc b{color:var(--ink);font-weight:700}
+  .harden{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 24px 20px;margin:14px 0}
+  .gap-h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:20px 0 8px;display:flex;align-items:center;gap:9px;color:var(--ink)}
+  .gap-h .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .gap-list{list-style:none;padding:0;margin:0}
+  .gap-list li{font-size:14px;color:#2A2F3A;padding:6px 0 6px 18px;position:relative;line-height:1.55;border-bottom:1px solid #EEF1F4}
+  .gap-list li:last-child{border-bottom:none}
+  .gap-list li::before{content:"\203A";position:absolute;left:3px;color:var(--pipe);font-weight:700}
+  .gap-list li b{color:var(--ink);font-weight:700}
+  .gap-list li .flag{font-family:var(--mono);font-size:9.5px;color:var(--ship);margin-left:7px;background:#E6F6F2;border:1px solid #BFE6DD;padding:1px 6px;border-radius:999px;white-space:nowrap}
+  .top3{background:#FFF1E8;border:1px solid #F4D3BF;border-left:3px solid var(--warn);border-radius:10px;padding:12px 16px;margin:14px 0 0;font-size:14px}
+  .top3 b{color:var(--warn)}
+  /* lessons */
+  .lesson{display:none;margin-top:18px;border-top:1px dashed var(--line);padding-top:6px}
+  .phase.open .lesson{display:block}
+  .lesson h4{font-size:15px;margin:22px 0 6px;font-weight:700;color:var(--ink)}
+  .lesson p{font-size:14.5px;color:#2A2F3A;margin:0 0 10px}
+  .lesson code{font-family:var(--mono);font-size:12.5px;background:#EEF1F6;padding:1px 5px;border-radius:4px}
+  .code{margin:10px 0 16px;border-radius:10px;overflow:hidden;border:1px solid #23272F}
+  .code-bar{display:flex;justify-content:space-between;align-items:center;background:#23272F;color:#9AA2AE;font-family:var(--mono);font-size:11px;padding:7px 13px}
+  .code-bar .lang{color:#8EA2FF;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+  .code pre{margin:0;background:#15181E;padding:14px 16px;overflow-x:auto}
+  .code code{font-family:var(--mono);font-size:12.5px;line-height:1.65;color:#E6E9EF;white-space:pre;background:none;padding:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:28px 0 0}
+  .pt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px;display:flex;gap:11px;align-items:flex-start}
+  .pt .n{font-family:var(--mono);font-size:12px;color:var(--pipe);font-weight:700;flex:none}
+  .pt .t{font-size:13.5px;line-height:1.35}
+  .fork{position:relative;margin:8px 0 0 0;padding-left:46px}
+  .fork::before{content:"";position:absolute;left:13px;top:-14px;height:40px;width:30px;border-left:2px dashed var(--optional);border-bottom:2px dashed var(--optional);border-bottom-left-radius:14px}
+  .fork-card{background:#F6F7F9;border:1px dashed var(--optional);border-radius:14px;padding:22px 24px}
+  .fork-card .ptitle{color:#3F4651}
+  .fork-card .pnum{color:var(--optional)}
+  .fork-item{margin:0 0 6px;font-size:14.5px}
+  .fork-item b{color:#3F4651}
+  footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:var(--mono)}
+  .deploy-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:14px 0}
+  .deploy-card .tag{font-family:var(--mono);font-size:11px;color:var(--pipe);letter-spacing:.08em;font-weight:600}
+  .deploy-card h3{margin:5px 0 0;font-size:18px;font-weight:700;letter-spacing:-0.01em}
+  .deploy-card p{font-size:14.5px;margin:10px 0 0;color:#2A2F3A}
+  .spec{margin:14px 0 0;border-top:1px solid var(--line)}
+  .spec .r{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #EEF1F4;font-size:14px}
+  .spec .r .k{color:#2A2F3A}
+  .spec .r .v{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right}
+  .req{background:#FFF1E8;border:1px solid #F4D3BF;color:var(--warn);font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:999px;margin-left:8px}
+  .checklist{list-style:none;padding:0;margin:14px 0 0}
+  .checklist li{padding:6px 0 6px 26px;position:relative;font-size:14.5px}
+  .checklist li::before{content:"\2610";position:absolute;left:0;color:var(--pipe);font-size:16px;line-height:1.2}
+  @media (max-width:560px){.meta .k{display:block;width:auto;margin-bottom:1px}.hero{padding:50px 0 28px}}
+  /* ============ modern polish ============ */
+  body{background-color:var(--bg);background-image:var(--bg-grad);background-repeat:no-repeat;background-attachment:fixed;transition:background-color .3s ease,color .3s ease}
+  .wrap{max-width:920px}
+  [id],.phase,.deploy-card,.sec-title,.sec-label{scroll-margin-top:84px}
+  a{color:var(--pipe)}
+  .hero h1{background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 62%,var(--pipe)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .card,.changed,.deploy-card,.fork-card,.harden,.pt{box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .3s ease}
+  .card{border-radius:var(--radius)}
+  .card:hover{box-shadow:var(--shadow-md)}
+  .phase.has-lesson .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#C5D2FF}
+  .pt:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .chip,.badge,.req,.flag,.pdesc,.top3{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  .theme-toggle{position:fixed;top:14px;right:14px;z-index:50;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .3s ease,color .3s ease}
+  .theme-toggle:hover{box-shadow:var(--shadow-md);border-color:var(--pipe);transform:translateY(-1px)}
+  .theme-toggle .ic{font-size:14px;line-height:1}
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .card,.deploy-card,.changed,.harden,.fork-card{padding:18px 16px}
+    .pipe{padding-left:34px}.pipe::before{left:9px}.phase::before{left:-31px}.fork{padding-left:34px}.fork::before{left:9px}
+    .theme-toggle{top:10px;right:10px;padding:7px 10px}
+  }
+  /* ============ dark mode: fix hard-coded colors ============ */
+  html.dark .thesis,html.dark .lesson p,html.dark .deploy-card p,html.dark .pdesc,html.dark .gap-list li,html.dark .spec .r .k,html.dark .meta,html.dark .changed li{color:var(--text2)}
+  html.dark .chip{background:#1E2430;color:#C2C9D4;border-color:#2B3340}
+  html.dark .lesson code{background:#222A36;color:#D6DCE6}
+  html.dark .changed,html.dark .deploy-card,html.dark .harden,html.dark .pt{background:var(--card)}
+  html.dark .fork-card{background:#141A24;border-color:#2B3340}
+  html.dark .fork-item b,html.dark .fork-card .ptitle{color:#C6CCD6}
+  html.dark .pdesc{background:var(--bg-soft);border-color:#2B3340}
+  html.dark .spec .r{border-bottom-color:#222831}
+  html.dark .gap-list li{border-bottom-color:#222831}
+  html.dark .badge.new,html.dark .req,html.dark .top3{background:rgba(251,146,60,.13);border-color:rgba(251,146,60,.34);color:var(--warn)}
+  html.dark .badge.ready,html.dark .flag{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.34);color:var(--ship)}
+  html.dark .badge.moved{background:var(--pipe-soft);border-color:#33406B;color:var(--pipe)}
+  html.dark .box{fill:var(--card)}
+  html.dark .phase.has-lesson .card:hover{border-color:#2E3A66}
+  @media (prefers-reduced-motion:reduce){.card,.pt,.theme-toggle{transition:none}.phase.has-lesson .card:hover,.pt:hover,.theme-toggle:hover{transform:none}}
+</style>
+<script>(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
+</head><body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><span class="ic">☾</span><span class="lbl">Dark</span></button>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">AI SaaS Engineer · Production First · v2 (refined)</div>
+    <h1>Ship the AI product you'll&nbsp;actually build.</h1>
+    <p class="bn">তোমার দেওয়া roadmap-এর refined ও resequenced সংস্করণ — production-এ যাওয়ার বাস্তব ক্রমে সাজানো, আসল কোড সহ।</p>
+    <p class="thesis">The original plan taught you to deploy models you'll likely never train. This one front-loads the <b>AI application layer</b> and treats self-hosted model serving as the optional detour it really is.</p>
+    <p class="hint">▸ যে phase-এ ✓ lesson badge আছে, কার্ডে ক্লিক করলে পুরো লেসন + কোড খুলবে।</p>
+  </header>
+  <section class="changed">
+    <h2>What I changed &amp; why</h2>
+    <ol>
+      <li><b>Pulled RAG &amp; agents forward</b> (was Phase 10 → now Phase 2). For LLM-powered SaaS this is the core skill, not the finale.</li>
+      <li><b>Added a "SaaS Essentials" phase</b> — auth, multi-tenancy, rate limiting, usage metering &amp; billing.</li>
+      <li><b>Moved MLflow + KServe into an optional fork.</b> They're for teams that train and host their own models — a different (MLOps) career path.</li>
+      <li><b>Folded evaluation &amp; cost tracking into the phases where they live.</b></li>
+    </ol>
+  </section>
+  <div class="sec-label">The critical path</div>
+  <h2 class="sec-title">Core track</h2>
+  <p class="sec-sub">Ten phases, in deploy order. All ten phases have full lessons with runnable code.</p>
+  <div class="pipe">
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 01</span><h3 class="ptitle">Build a Real AI API</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">API design</span><span class="chip">async</span><span class="chip">validation</span><span class="chip">error handling</span><span class="chip">OpenAI</span></div>
+      <div class="meta"><div class="row"><span class="k">Build</span><code>POST /chat</code> · <code>POST /ask</code> · <code>GET /health</code></div>
+      <div class="row"><span class="k">Goal</span><span class="goal">A working AI customer-support API.</span></div></div>
+      <p class="pdesc"><b>গল্পের শুরু:</b> একটা কাস্টমার-সাপোর্ট AI দরকার, কিন্তু আগে চাই শক্ত API ভিত্তি। তিনটে সিদ্ধান্ত: (১) OpenAI call <b>async</b> — তাই concurrency-তে event loop ব্লক হয় না; (২) <b>validation আগে</b> — খালি/বিশাল request মডেলে যাওয়ার আগেই 422, নষ্ট token বাঁচে; (৩) provider error → <b>502</b>, অ্যাপ crash নয়। এক কাজ = এক ফাইল। এটাই বাকি ৯টা phase-এর ভিত্তি।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>একটা সত্যিকারের async, validated, error-handled AI support API — তিনটে endpoint: <code>/health</code>, <code>/ask</code>, <code>/chat</code>। কোড চার ভাগে: এক কাজ = এক ফাইল।</p>
+
+  <h4>১ · config.js — সেটিং ও সিক্রেট এক জায়গায়</h4>
+  <p>API key কখনো কোডে নয়, env থেকে আসে। key-এর কোনো default নেই, তাই key ছাড়া অ্যাপ শুরুতেই থামবে (fail fast) — <code>zod</code> parse-এই থ্রো করে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/config.js</span><span class="lang">javascript</span></div><pre><code>import 'dotenv/config';
+import { z } from 'zod';
+
+// All config comes from environment variables (or a .env file).
+const schema = z.object({
+  // Required -- no default, so the app refuses to start without it (fail fast).
+  openaiApiKey: z.string().min(1),
+  openaiModel: z.string().default('gpt-4o-mini'),
+  embeddingModel: z.string().default('text-embedding-3-small'),
+  appName: z.string().default('AI Support API'),
+  // Added in later phases (Redis, limits, billing) -- safe defaults for now.
+  redisUrl: z.string().default('redis://localhost:6379/0'),
+  ratePerMinute: z.coerce.number().default(20),
+  pricePerMillionTokens: z.coerce.number().default(0.15),
+});
+
+export const settings = schema.parse({
+  openaiApiKey: process.env.OPENAI_API_KEY,
+  openaiModel: process.env.OPENAI_MODEL,
+  embeddingModel: process.env.EMBEDDING_MODEL,
+  appName: process.env.APP_NAME,
+  redisUrl: process.env.REDIS_URL,
+  ratePerMinute: process.env.RATE_LIMIT_PER_MINUTE,
+  pricePerMillionTokens: process.env.PRICE_PER_MILLION_TOKENS,
+});
+</code></pre></div>
+
+  <h4>২ · schemas.js — validation = প্রথম প্রতিরক্ষা</h4>
+  <p>খালি বা বিশাল প্রশ্ন OpenAI-তে যাওয়ার আগেই <code>zod</code> ধরে ফেলে, route <code>422</code> দেয় — নষ্ট রিকোয়েস্টে token খরচ হয় না।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/schemas.js</span><span class="lang">javascript</span></div><pre><code>import { z } from 'zod';
+
+export const ChatMessage = z.object({
+  role: z.enum(['system', 'user', 'assistant']),
+  content: z.string().min(1).max(4000),
+});
+
+export const ChatRequest = z.object({
+  messages: z.array(ChatMessage).min(1),
+});
+
+export const AskRequest = z.object({
+  question: z.string().min(1).max(2000),
+});
+
+// Response shapes (for reference -- what each route returns):
+//   ChatResponse  { reply, model, tokens_used }
+//   AskResponse   { answer, model, tokens_used }
+//   HealthResponse{ status, model }
+</code></pre></div>
+
+  <h4>৩ · llm.js — OpenAI integration</h4>
+  <p>দুটো সিদ্ধান্ত: Node OpenAI SDK সবকিছু async (একজন অপেক্ষা করলে event loop আটকে থাকে না), আর token ফেরত দেওয়া (Phase 7-এ এই দিয়েই খরচ মাপব)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/llm.js</span><span class="lang">javascript</span></div><pre><code>import OpenAI from 'openai';
+import { settings } from './config.js';
+
+export const client = new OpenAI({ apiKey: settings.openaiApiKey });
+
+export const SUPPORT_SYSTEM_PROMPT =
+  'You are a helpful, concise customer support assistant. ' +
+  'Answer clearly and politely. If you do not know the answer, say so ' +
+  'honestly and offer to hand the customer over to a human agent.';
+
+// Every call returns a promise, so one slow request never blocks the loop.
+export async function chatCompletion(messages) {
+  const response = await client.chat.completions.create({
+    model: settings.openaiModel,
+    messages,
+  });
+  const reply = response.choices[0].message.content || '';
+  const tokens = response.usage ? response.usage.total_tokens : 0;
+  return { reply, tokens };
+}
+</code></pre></div>
+
+  <h4>৪ · main.js — তিনটে endpoint + error handling</h4>
+  <p><code>/ask</code> একটা প্রশ্ন নেয়, <code>/chat</code> পুরো history নেয়। OpenAI ডাউন হলে অ্যাপ crash নয়, <code>502</code> দিয়ে ভদ্রভাবে জানায় — দোষ প্রোভাইডারের, ক্লায়েন্ট বোঝে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/main.js</span><span class="lang">javascript</span></div><pre><code>import express from 'express';
+import { settings } from './config.js';
+import { SUPPORT_SYSTEM_PROMPT, chatCompletion } from './llm.js';
+import { ChatRequest, AskRequest } from './schemas.js';
+
+export const app = express();
+app.use(express.json());
+
+app.get('/health', (req, res) =&gt; {
+  res.json({ status: 'ok', model: settings.openaiModel });
+});
+
+app.post('/ask', async (req, res) =&gt; {
+  const parsed = AskRequest.safeParse(req.body);
+  if (!parsed.success) {
+    // Validation blocks bad input BEFORE any model call -&gt; 422, not 500.
+    return res.status(422).json({ detail: parsed.error.issues });
+  }
+  const messages = [
+    { role: 'system', content: SUPPORT_SYSTEM_PROMPT },
+    { role: 'user', content: parsed.data.question },
+  ];
+  try {
+    const { reply, tokens } = await chatCompletion(messages);
+    res.json({ answer: reply, model: settings.openaiModel, tokens_used: tokens });
+  } catch (exc) {
+    // OpenAI down -&gt; don't crash, return a polite 502.
+    res.status(502).json({ detail: `LLM provider error: ${exc.message}` });
+  }
+});
+
+app.post('/chat', async (req, res) =&gt; {
+  const parsed = ChatRequest.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(422).json({ detail: parsed.error.issues });
+  }
+  const messages = parsed.data.messages.map((m) =&gt; ({ role: m.role, content: m.content }));
+  if (messages[0].role !== 'system') {
+    messages.unshift({ role: 'system', content: SUPPORT_SYSTEM_PROMPT });
+  }
+  try {
+    const { reply, tokens } = await chatCompletion(messages);
+    res.json({ reply, model: settings.openaiModel, tokens_used: tokens });
+  } catch (exc) {
+    res.status(502).json({ detail: `LLM provider error: ${exc.message}` });
+  }
+});
+
+// Start only when run directly, so tests can import `app` without binding a port.
+if (process.argv[1] === new URL(import.meta.url).pathname) {
+  const PORT = process.env.PORT || 8000;
+  app.listen(PORT, '0.0.0.0', () =&gt; console.log(`${settings.appName} on :${PORT}`));
+}
+</code></pre></div>
+
+  <h4>৫ · চালাও ও টেস্ট করো</h4>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code>npm install
+cp .env.example .env          # then paste your real OPENAI_API_KEY
+node --watch app/main.js      # dev: auto-restart on file change, port 8000</code></pre></div>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code>curl -X POST http://localhost:8000/ask \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;question&quot;: &quot;How do I reset my password?&quot;}&#x27;</code></pre></div>
+  <p>Express-এ auto-docs নেই — উপরের <code>curl</code> বা Postman/Insomnia দিয়ে endpoint টেস্ট করো।</p>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 02</span><h3 class="ptitle">The AI Application Layer</h3><span class="badge moved">moved up</span><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">RAG</span><span class="chip">vector databases</span><span class="chip">tool calling</span><span class="chip">prompt design</span><span class="chip">eval basics</span><span class="chip">input safety</span></div>
+      <div class="meta"><div class="row"><span class="k">Build</span>Grounded FAQ search so the API answers from <i>your</i> data.</div>
+      <div class="row"><span class="k">Goal</span><span class="goal">An assistant that actually knows your business.</span></div></div>
+      <p class="pdesc"><b>সমস্যা:</b> মডেল তোমার ব্যবসার নিয়ম জানে না, তাই আন্দাজে উত্তর দেয় (hallucination)। <b>সমাধান RAG</b> — চার move: embed → store → retrieve → augment। নিজের FAQ ডেটা vector-এ রূপান্তর, প্রশ্নের সাথে সবচেয়ে মিল-যাওয়াটা খুঁজে prompt-এ গুঁজে দেওয়া। strict system prompt ("ONLY the FAQ context") = hallucination-এর ঢাল। এখানেই অ্যাপ thin wrapper থেকে আসল <b>AI SaaS</b> হয়।</p>
+      <p class="note">This is what makes it "AI SaaS" and not a thin wrapper.</p>
+      
+<div class="lesson">
+  <h4>কেন RAG</h4>
+  <p>মডেল তোমার ব্যবসার নিয়ম জানে না, তাই আন্দাজে উত্তর দেয় (hallucination)। RAG মানে — উত্তরের আগে সঠিক তথ্যটা হাতে ধরিয়ে দেওয়া। চারটে move: embed → store → retrieve → augment.</p>
+
+  <h4>০ · Knowledge base (data/faq.json)</h4>
+  <div class="code"><div class="code-bar"><span class="fname">data/faq.json</span><span class="lang">json</span></div><pre><code>[
+  {
+    &quot;question&quot;: &quot;How long does shipping take?&quot;,
+    &quot;answer&quot;: &quot;Standard shipping takes 3-5 business days. Express shipping takes 1-2 business days and costs an extra $9.99.&quot;
+  },
+  {
+    &quot;question&quot;: &quot;What is your return policy?&quot;,
+    &quot;answer&quot;: &quot;You can return any unused item within 30 days of delivery for a full refund. Items must be in their original packaging.&quot;
+  },
+  {
+    &quot;question&quot;: &quot;How do I track my order?&quot;,
+    &quot;answer&quot;: &quot;Once your order ships, we email you a tracking link. You can also see live status under &#x27;My Orders&#x27; in your account.&quot;
+  },
+  {
+    &quot;question&quot;: &quot;What payment methods do you accept?&quot;,
+    &quot;answer&quot;: &quot;We accept Visa, Mastercard, American Express, PayPal, and Apple Pay. We do not accept cash on delivery.&quot;
+  },
+  {
+    &quot;question&quot;: &quot;How do I reset my password?&quot;,
+    &quot;answer&quot;: &quot;Go to the login page, click &#x27;Forgot password&#x27;, and enter your email. We will send you a reset link valid for 60 minutes.&quot;
+  },
+  {
+    &quot;question&quot;: &quot;Can I cancel my order?&quot;,
+    &quot;answer&quot;: &quot;You can cancel an order for free within 1 hour of placing it. After that, the order may already be in processing and cannot be cancelled.&quot;
+  },
+  {
+    &quot;question&quot;: &quot;Do you ship internationally?&quot;,
+    &quot;answer&quot;: &quot;Yes, we ship to over 40 countries. International delivery takes 7-14 business days and customs fees may apply.&quot;
+  }
+]
+</code></pre></div>
+
+  <h4>১ · Embedding — অর্থকে সংখ্যায় বদলানো</h4>
+  <p>কাছাকাছি অর্থের দুটো লেখার ভেক্টর একই দিকে তাক করে। "password ভুলেছি" আর "password reset" — শব্দ আলাদা, ভেক্টর কাছাকাছি।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/llm.js (added)</span><span class="lang">javascript</span></div><pre><code>export async function embedTexts(texts) {
+  const response = await client.embeddings.create({
+    model: settings.embeddingModel,
+    input: texts,
+  });
+  return response.data.map((item) =&gt; item.embedding);
+}</code></pre></div>
+
+  <h4>২ · Vector store — খুঁজে বের করার যন্ত্র</h4>
+  <p>হাতে বানানো ছোট store, যাতে বোঝো একটা vector DB ভেতরে কী করে। dot product = cosine similarity। production-এ এই ক্লাসটাই Chroma/Qdrant দিয়ে বদলাবে — interface একই।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/knowledge.js</span><span class="lang">javascript</span></div><pre><code>import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+import { embedTexts } from './llm.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const FAQ_PATH = join(__dirname, '..', 'data', 'faq.json');
+
+// A tiny in-memory vector store. This is exactly what a real vector database
+// (Chroma, Qdrant, pgvector) does under the hood: keep a list of embeddings and
+// find the rows closest to your query. We build it by hand once so the mechanism
+// isn't magic. In production you swap this class for a real vector DB.
+export class VectorStore {
+  constructor() {
+    this.docs = [];
+    this.vectors = []; // each row normalized to unit length
+  }
+
+  add(docs, embeddings) {
+    this.docs = docs;
+    // Normalize so a dot product == cosine similarity.
+    this.vectors = embeddings.map((v) =&gt; {
+      const norm = Math.sqrt(v.reduce((s, x) =&gt; s + x * x, 0));
+      return v.map((x) =&gt; x / norm);
+    });
+  }
+
+  search(queryEmbedding, k = 3) {
+    if (this.vectors.length === 0) return [];
+    const qn = Math.sqrt(queryEmbedding.reduce((s, x) =&gt; s + x * x, 0));
+    const q = queryEmbedding.map((x) =&gt; x / qn);
+    const scores = this.vectors.map((vec) =&gt;       // similarity to every doc
+      vec.reduce((s, x, i) =&gt; s + x * q[i], 0)
+    );
+    return scores
+      .map((score, i) =&gt; ({ doc: this.docs[i], score }))
+      .sort((a, b) =&gt; b.score - a.score)            // highest scores first
+      .slice(0, k);
+  }
+}
+
+// One shared store for the whole app.
+export const store = new VectorStore();
+
+export function loadFaq() {
+  return JSON.parse(readFileSync(FAQ_PATH, 'utf-8'));
+}
+
+// Embed every FAQ entry once and load it into the store. Called at startup.
+// For a handful of docs this is instant; for thousands you would cache the
+// embeddings to disk instead of recomputing every boot.
+export async function buildIndex() {
+  const docs = loadFaq();
+  // We embed the question text; the answer rides along for context.
+  const texts = docs.map((d) =&gt; d.question);
+  const embeddings = await embedTexts(texts);
+  store.add(docs, embeddings);
+}
+</code></pre></div>
+
+  <h4>৩+৪ · Retrieve + Augment + guardrail</h4>
+  <p>সবচেয়ে মিল-যাওয়া FAQ খুঁজে এনে prompt-এ গুঁজে দিই। সবচেয়ে জরুরি লাইন: "ONLY the FAQ context... Never invent policies" — এটাই hallucination-এর বিরুদ্ধে ঢাল (input safety)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/rag.js</span><span class="lang">javascript</span></div><pre><code>import { store } from './knowledge.js';
+import { chatCompletion, embedTexts } from './llm.js';
+
+const RAG_SYSTEM_PROMPT =
+  'You are a customer support assistant. Answer the customer\'s question using ' +
+  'ONLY the FAQ context provided. If the answer is not in the context, say you ' +
+  'don\'t have that information and offer to connect them to a human agent. ' +
+  'Never invent policies, prices, or delivery times.';
+
+// The full RAG move: embed the question, retrieve, augment, answer.
+export async function answerWithContext(question, k = 3) {
+  // 1. Turn the question into a vector.
+  const queryEmbedding = (await embedTexts([question]))[0];
+
+  // 2. Retrieve the most similar FAQ entries.
+  const hits = store.search(queryEmbedding, k);
+
+  // 3. Build a context block from what we retrieved.
+  const context = hits
+    .map(({ doc }) =&gt; `Q: ${doc.question}\nA: ${doc.answer}`)
+    .join('\n\n');
+
+  // 4. Augment the prompt -- the model now answers grounded in YOUR data.
+  const messages = [
+    { role: 'system', content: RAG_SYSTEM_PROMPT },
+    { role: 'user', content: `FAQ context:\n${context}\n\nCustomer question: ${question}` },
+  ];
+  const { reply, tokens } = await chatCompletion(messages);
+
+  // Return the sources too, so the answer is traceable.
+  const sources = hits.map(({ doc }) =&gt; doc.question);
+  return { answer: reply, sources, tokens };
+}
+</code></pre></div>
+
+  <h4>৫ · Endpoint + startup index (main.js)</h4>
+  <p>সার্ভার <code>listen</code>-এর আগে <code>await buildIndex()</code> ডেকে একবারই সব FAQ embed হয়। response-এ <code>sources</code> আসে — কোন FAQ থেকে উত্তর, সেটার traceability।</p>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code>curl -X POST http://localhost:8000/faq \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;question&quot;: &quot;I forgot my password, what do I do?&quot;}&#x27;</code></pre></div>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 03</span><h3 class="ptitle">Containerization</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">Docker</span><span class="chip">Dockerfile</span><span class="chip">multi-stage</span><span class="chip">Docker Compose</span><span class="chip">env vars</span><span class="chip">local dev</span></div>
+      <div class="meta"><div class="row"><span class="k">Build</span>Run the API in Docker, identically everywhere.</div>
+      <div class="row"><span class="k">Goal</span><span class="goal">Package and ship it.</span></div></div>
+      <p class="pdesc"><b>সমস্যা:</b> "আমার মেশিনে চলছিল।" <b>সমাধান:</b> অ্যাপটাকে এক বাক্সে — সব মেশিনে হুবহু এক। <b>multi-stage Dockerfile</b>: builder stage-এ deps (junk ওখানেই থাকে), runtime stage-এ শুধু চলার জিনিস → ছোট image। <b>USER node</b> দিয়ে non-root (blast radius ছোট)। secret কখনো image-এ নয় (<code>.dockerignore</code>-এ <code>.env</code>), runtime env থেকে আসে। compose দিয়ে local dev একই environment।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>অ্যাপটাকে এক বাক্সে ঢোকানো — তোমার মেশিন, সহকর্মীর মেশিন, Kubernetes, সব জায়গায় হুবহু এক। "আমার মেশিনে চলছিল" সমস্যা শেষ।</p>
+
+  <h4>১ · Multi-stage Dockerfile</h4>
+  <p>দুটো <code>FROM</code>: প্রথম stage dependency বানায় (সব junk ওখানেই থাকে), দ্বিতীয় (final) image-এ শুধু চলার জিনিস যায় — ছোট ও নিরাপদ। <code>USER node</code> দিয়ে root-এ চালাই না।</p>
+  <div class="code"><div class="code-bar"><span class="fname">Dockerfile</span><span class="lang">dockerfile</span></div><pre><code># ---------- Stage 1: builder ----------
+# Installs dependencies in isolation. All the build-time clutter (npm cache, etc.)
+# stays in THIS stage and never reaches the final image.
+FROM node:20-slim AS builder
+
+WORKDIR /app
+
+# Copy manifests first so this layer caches until deps actually change.
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+
+# ---------- Stage 2: runtime ----------
+# A clean, small image that only contains what's needed to RUN the app.
+FROM node:20-slim
+
+WORKDIR /app
+
+# Copy the ready-made node_modules from the builder stage.
+COPY --from=builder /app/node_modules ./node_modules
+
+# Copy only the application code and data -- not the whole project.
+COPY app ./app
+COPY data ./data
+COPY package.json ./
+
+ENV NODE_ENV=production
+
+# Don't run as root. The node image already ships a non-root 'node' user.
+USER node
+
+EXPOSE 8000
+
+# No --watch here: this is the production command.
+CMD [&quot;node&quot;, &quot;app/main.js&quot;]
+</code></pre></div>
+
+  <h4>২ · secret কখনো image-এ নয় (.dockerignore)</h4>
+  <p>প্রথম লাইন <code>.env</code>। key image-এ baked হলে যে টানবে সে পেয়ে যাবে। key runtime-এ আসে, image generic ও shareable থাকে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">.dockerignore</span><span class="lang">text</span></div><pre><code># Never bake secrets into the image
+.env
+
+# Node noise
+node_modules
+npm-debug.log
+
+# Dev / VCS files the image doesn't need
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
+</code></pre></div>
+
+  <h4>৩ · docker-compose.yml — dev environment</h4>
+  <p>compose = local dev (code mount + <code>--watch</code>)। Dockerfile-এর CMD = production (watch নেই)। <code>0.0.0.0</code> জরুরি — container-এর ভেতরে <code>127.0.0.1</code> মানে শুধু container নিজে। <code>/health</code> দিয়ে healthcheck (Node 20-এর global <code>fetch</code> দিয়ে probe)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">docker-compose.yml</span><span class="lang">yaml</span></div><pre><code>services:
+  api:
+    build: .
+    ports:
+      - &quot;8000:8000&quot;
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    command: node --watch app/main.js
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;node&quot;, &quot;-e&quot;, &quot;fetch('http://localhost:8000/health').then(r=&gt;process.exit(r.ok?0:1)).catch(()=&gt;process.exit(1))&quot;]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+</code></pre></div>
+
+  <h4>৪ · চালাও</h4>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code>cp .env.example .env        # add your real key
+docker compose up --build   # -&gt; http://localhost:8000/health</code></pre></div>
+  <p>startup-এ <code>buildIndex()</code> OpenAI-তে embed করতে যায়, তাই key ভুল হলে startup-এই থামবে (fail fast)।</p>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 04</span><h3 class="ptitle">CI/CD</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">GitHub Actions</span><span class="chip">automated testing</span><span class="chip">linting</span><span class="chip">image build</span><span class="chip">container registry</span><span class="chip">deploy automation</span></div>
+      <div class="meta"><div class="row"><span class="k">Flow</span>Push → tests → lint → image → registry, automatically.</div>
+      <div class="row"><span class="k">Goal</span><span class="goal">Delivery happens automatically.</span></div></div>
+      <p class="pdesc"><b>সমস্যা:</b> হাতে build/deploy = মানুষ ভুল করে। <b>সমাধান pipeline:</b> push করলেই test → lint → image build → registry push। টেস্টে আসল OpenAI ডাকি না — <b>mock</b> দিয়ে দ্রুত, ফ্রি, offline। <code>needs: test</code> মানে টেস্ট পাশ না করলে image বানানোই হয় না — ভাঙা কোড কখনো ship হয় না। দুই tag: <code>latest</code> + immutable <b>commit sha</b> (Phase 8-এ deploy-এর হাতল)।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>হাতে <code>docker build</code> করা বন্ধ। Git-এ push করলেই: test → lint → image build → registry-তে push, সব স্বয়ংক্রিয়। মানুষ ভুল করে, পাইপলাইন করে না।</p>
+
+  <h4>১ · আগে টেস্ট (যাতে ভাঙা কোড কখনো ship না হয়)</h4>
+  <p>সমস্যা: অ্যাপ তো OpenAI ডাকে — টেস্টে কি সত্যিকারের API ডাকব? না। আমরা <code>embedTexts</code> আর <code>chatCompletion</code>-কে <code>vi.mock</code> দিয়ে নকল করি, তাই টেস্ট দ্রুত, ফ্রি, আর নেট ছাড়াই চলে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">tests/setup.js</span><span class="lang">javascript</span></div><pre><code>import { vi } from 'vitest';
+
+// A fake key: tests mock OpenAI, so no real call is made.
+process.env.OPENAI_API_KEY = 'test-key-not-real';
+
+// Deterministic fake embeddings -- no network, no cost.
+export async function fakeEmbed(texts) {
+  return texts.map((t) =&gt; [(t.length % 7) + 1, 1.0, 0.5]);
+}
+
+// Swap the real OpenAI-backed functions for fakes everywhere llm.js is imported.
+vi.mock('../app/llm.js', async (importOriginal) =&gt; ({
+  ...(await importOriginal()),
+  embedTexts: fakeEmbed,
+  chatCompletion: vi.fn(async () =&gt; ({ reply: 'This is a test answer.', tokens: 42 })),
+}));
+// Wire it in via vitest.config.js -&gt; test: { setupFiles: ['tests/setup.js'] }
+</code></pre></div>
+  <div class="code"><div class="code-bar"><span class="fname">tests/endpoints.test.js</span><span class="lang">javascript</span></div><pre><code>import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import { app } from '../app/main.js';
+
+describe('endpoints', () =&gt; {
+  it('health is ok', async () =&gt; {
+    const res = await request(app).get('/health');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+  });
+
+  it('ask returns an answer', async () =&gt; {
+    const res = await request(app).post('/ask').send({ question: 'How do I reset my password?' });
+    expect(res.status).toBe(200);
+    expect(res.body.tokens_used).toBe(42);
+  });
+
+  it('ask rejects an empty question', async () =&gt; {
+    // Validation blocks this BEFORE any model call -&gt; 422, not 500.
+    const res = await request(app).post('/ask').send({ question: '' });
+    expect(res.status).toBe(422);
+  });
+
+  it('faq returns an answer with sources', async () =&gt; {
+    const res = await request(app).post('/faq').send({ question: 'shipping time?' });
+    expect(res.status).toBe(200);
+    expect(res.body.sources.length).toBeGreaterThanOrEqual(1);
+  });
+});
+</code></pre></div>
+  <p>লক্ষ করো empty-question টেস্ট — খালি প্রশ্ন <code>422</code> দেয়, <code>500</code> নয়। validation কাজ করছে কিনা সেটাও টেস্ট করছি।</p>
+
+  <h4>২ · Lint ও dev-dependency</h4>
+  <p><code>eslint</code> দ্রুত একটা linter — অব্যবহৃত import, ভুল ফরম্যাট ধরে ফেলে। এগুলো শুধু development/CI-তে লাগে, তাই <code>devDependencies</code>-এ।</p>
+  <div class="code"><div class="code-bar"><span class="fname">package.json (devDependencies)</span><span class="lang">json</span></div><pre><code>{
+  &quot;devDependencies&quot;: {
+    &quot;vitest&quot;: &quot;^2.1.2&quot;,
+    &quot;supertest&quot;: &quot;^7.0.0&quot;,
+    &quot;eslint&quot;: &quot;^9.12.0&quot;,
+    &quot;ioredis-mock&quot;: &quot;^8.9.0&quot;
+  }
+}
+</code></pre></div>
+
+  <h4>৩ · GitHub Actions workflow</h4>
+  <p>দুটো job। <b>test</b>: প্রতি push ও PR-এ lint + vitest চালায়। <b>build-and-push</b>: <code>needs: test</code> মানে টেস্ট পাশ না করলে এটা চলবেই না, আর <code>if</code> দিয়ে শুধু <code>main</code>-এ push হলে। তাই ভাঙা কোড থেকে কখনো image বানানো হয় না।</p>
+  <div class="code"><div class="code-bar"><span class="fname">.github/workflows/ci.yml</span><span class="lang">yaml</span></div><pre><code>name: CI
+
+# Run on every push to main and on every pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # ---------- Job 1: quality gate ----------
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: &quot;20&quot;
+          cache: &quot;npm&quot;
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npx eslint .
+
+      - name: Test
+        env:
+          # A fake key: tests mock OpenAI, so no real call is made.
+          OPENAI_API_KEY: test-key-not-real
+        run: npm test
+
+  # ---------- Job 2: build &amp; push the image ----------
+  # Only runs after tests pass, and only on a push to main.
+  build-and-push:
+    needs: test
+    if: github.event_name == &#x27;push&#x27; &amp;&amp; github.ref == &#x27;refs/heads/main&#x27;
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          # Two tags: a moving &#x27;latest&#x27; and an immutable commit SHA.
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+</code></pre></div>
+
+  <h4>৪ · কেন GHCR আর দুটো tag?</h4>
+  <p>Registry হিসেবে GitHub Container Registry (<code>ghcr.io</code>) — আলাদা সিক্রেট লাগে না, GitHub নিজেই <code>GITHUB_TOKEN</code> দেয় (Phase 3-এর সেই নীতি: secret কোডে নয়)। দুটো tag দিই: <code>latest</code> (সবসময় সর্বশেষ) আর commit <code>sha</code> (অপরিবর্তনীয় — ঠিক কোন কোড থেকে এই image বানানো, তা চিরকাল জানা যায়)। Phase 8-এ ArgoCD এই sha-tag দেখেই deploy করবে।</p>
+
+  <h4>লোকালে টেস্ট চালাও</h4>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code>npm install
+npx eslint .
+npm test</code></pre></div>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 05</span><h3 class="ptitle">SaaS Essentials</h3><span class="badge new">new</span><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">auth</span><span class="chip">multi-tenancy</span><span class="chip">data isolation</span><span class="chip">rate limiting</span><span class="chip">usage &amp; billing</span><span class="chip">Redis</span></div>
+      <div class="meta"><div class="row"><span class="k">Build</span>Per-customer keys, isolated data, limits, a usage meter.</div>
+      <div class="row"><span class="k">Goal</span><span class="goal">An API you can safely sell to many customers.</span></div></div>
+      <p class="pdesc"><b>API আর SaaS-এর পার্থক্য এখানে।</b> তিন প্রশ্নের উত্তর দিতে হবে: <b>কে তুমি?</b> (API key → tenant, multi-tenancy), <b>কতবার পারবে?</b> (Redis fixed-window rate limit, সীমা ছাড়ালে 429), <b>কত খরচ করলে?</b> (per-tenant token metering → cost → billing)। সব <b>Redis</b>-এ কারণ counter একাধিক pod-এ shared লাগবে — local object Phase 6-এ ভেস্তে যাবে। auth + rate limit এক middleware-এ জোড়া।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>একটা API আর একটা SaaS-এর পার্থক্য এখানেই। তিনটে প্রশ্নের উত্তর দিতে হবে: <b>কে তুমি?</b> (auth), <b>কতবার পারবে?</b> (rate limit), <b>কত খরচ করলে?</b> (usage/billing) — সব <code>Redis</code> দিয়ে, কারণ Redis একাধিক pod-এর মধ্যে শেয়ার করা যায়।</p>
+
+  <h4>১ · কে তুমি — API key auth ও multi-tenancy</h4>
+  <p>প্রতিটা customer একটা key পায়, key থেকে আমরা চিনি কোন <code>tenant</code>। <code>getTenant</code> একটা Express middleware — যে route-এ এটা থাকে, সেটা নিজে থেকেই সুরক্ষিত এবং <code>req.tenant</code>-এ জানে <i>কে</i> ডাকছে। (এখানে demo-তে object, production-এ database।)</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/auth.js</span><span class="lang">javascript</span></div><pre><code>// Who is making this request. Every request belongs to exactly one tenant.
+// DEMO ONLY. In production this is a database / secrets-store lookup, never
+// hard-coded. The point here is the *pattern*: a key maps to a tenant.
+const CUSTOMERS = {
+  'demo-key-123': { tenantId: 'acme', name: 'Acme Corp', plan: 'free' },
+  'demo-key-456': { tenantId: 'globex', name: 'Globex Inc', plan: 'pro' },
+};
+
+// Express middleware: read the X-API-Key header and resolve it to a tenant,
+// or reject. Any route that lists `getTenant` is automatically protected and
+// knows *who* is calling (via req.tenant).
+export function getTenant(req, res, next) {
+  const tenant = CUSTOMERS[req.get('X-API-Key') || ''];
+  if (!tenant) {
+    return res.status(401).json({ detail: 'Invalid or missing API key.' });
+  }
+  req.tenant = tenant;
+  next();
+}
+</code></pre></div>
+
+  <h4>২ · কেন Redis — shared state</h4>
+  <p>rate-limit counter বা usage total যদি JS object-এ রাখো, Phase 6-এ যখন ১০টা pod চলবে, প্রত্যেকের আলাদা গণনা হবে — সব ভেস্তে যাবে। Redis প্রসেসের <i>বাইরে</i> থাকে, তাই সব pod একই হিসাব দেখে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/redis.js</span><span class="lang">javascript</span></div><pre><code>import Redis from 'ioredis';
+import { settings } from './config.js';
+
+let client = null;
+
+// One shared Redis connection for the whole app. Redis is shared state that
+// lives OUTSIDE any single process. That matters: in Phase 6 we run many copies
+// (pods) of this API, and they must all see the same rate-limit counters and
+// usage totals. A local JS object could not do that -- Redis can.
+export function getRedis() {
+  if (!client) {
+    client = new Redis(settings.redisUrl);
+  }
+  return client;
+}
+</code></pre></div>
+
+  <h4>৩ · কতবার পারবে — rate limiting</h4>
+  <p>Fixed-window counter: প্রতি tenant-এর প্রতি মিনিটে একটা key, <code>INCR</code> দিয়ে গুনি, প্রথমবার <code>EXPIRE 60</code> বসাই। সীমা ছাড়ালে <code>429</code>। লক্ষ করো <code>rateLimited</code> ভেতরে আগে <code>getTenant</code> চালায় — তাই এক middleware-এই auth + rate limit, আর <code>req.tenant</code>-ও সেট হয়।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/limits.js</span><span class="lang">javascript</span></div><pre><code>import { getTenant } from './auth.js';
+import { settings } from './config.js';
+import { getRedis } from './redis.js';
+
+// Allow N requests per minute per tenant -- a fixed-window counter.
+// Runs getTenant first, so a route that uses `rateLimited` gets BOTH auth and
+// rate limiting in one middleware, and still ends up with req.tenant set.
+export function rateLimited(req, res, next) {
+  getTenant(req, res, async () =&gt; {
+    const redis = getRedis();
+
+    // One counter per tenant per minute. The key changes every minute.
+    const window = Math.floor(Date.now() / 1000 / 60);
+    const key = `ratelimit:${req.tenant.tenantId}:${window}`;
+
+    const count = await redis.incr(key);
+    if (count === 1) {
+      // First hit in this window -&gt; let the key auto-expire after 60s.
+      await redis.expire(key, 60);
+    }
+
+    if (count &gt; settings.ratePerMinute) {
+      return res.status(429).json({ detail: 'Rate limit exceeded. Try again in a minute.' });
+    }
+    next();
+  });
+}
+</code></pre></div>
+
+  <h4>৪ · কত খরচ — usage metering ও cost</h4>
+  <p>প্রতি সফল কল শেষে tenant-এর token যোগ করি। token → cost → invoice — billing-এর কাঁচামাল এটাই। Redis hash-এ tenant-ভিত্তিক আলাদা গণনা (data isolation)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/usage.js</span><span class="lang">javascript</span></div><pre><code>import { settings } from './config.js';
+import { recordLlmUsage } from './metrics.js';
+import { getRedis } from './redis.js';
+
+// Add this request's tokens to the tenant's running total.
+// This is the raw material for billing: tokens -&gt; cost -&gt; invoice.
+export async function recordUsage(tenantId, tokens) {
+  const key = `usage:${tenantId}`;
+  const redis = getRedis();
+  await redis.hincrby(key, 'total_tokens', tokens);
+  await redis.hincrby(key, 'requests', 1);
+  // Same numbers also flow to Prometheus for the dashboard.
+  recordLlmUsage(tenantId, tokens);
+}
+
+// Return the tenant's totals and an estimated cost in USD.
+export async function getUsage(tenantId) {
+  const data = await getRedis().hgetall(`usage:${tenantId}`);
+  const tokens = parseInt(data.total_tokens || '0', 10);
+  const requests = parseInt(data.requests || '0', 10);
+  const cost = (tokens / 1_000_000) * settings.pricePerMillionTokens;
+  return {
+    total_tokens: tokens,
+    requests,
+    estimated_cost_usd: Number(cost.toFixed(6)),
+  };
+}
+</code></pre></div>
+
+  <h4>৫ · endpoint-এ জোড়া লাগানো (main.js)</h4>
+  <p>এক <code>rateLimited</code> middleware দিয়েই auth + rate limit, তারপর <code>recordUsage</code>। আর নতুন <code>/usage</code> route, যেখানে customer নিজের বিল দেখে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/main.js (changes)</span><span class="lang">javascript</span></div><pre><code>import { rateLimited } from './limits.js';
+import { getTenant } from './auth.js';
+import { recordUsage, getUsage } from './usage.js';
+
+// Every protected route now gets auth + rate limit in ONE middleware,
+// and records usage after a successful call:
+app.post('/ask', rateLimited, async (req, res) =&gt; {
+  // ...validate req.body + build messages (as before)...
+  const { reply, tokens } = await chatCompletion(messages);
+  await recordUsage(req.tenant.tenantId, tokens);
+  res.json({ answer: reply, model: settings.openaiModel, tokens_used: tokens });
+});
+
+// A new route so each customer can see their own bill:
+app.get('/usage', getTenant, async (req, res) =&gt; {
+  const data = await getUsage(req.tenant.tenantId);
+  res.json({ tenant: req.tenant.name, ...data });
+});
+</code></pre></div>
+
+  <h4>৬ · Compose-এ এবার দুটো service</h4>
+  <p>অবশেষে multi-service: <code>api</code> + <code>redis</code>। compose network-এ Redis তার service-নাম <code>redis</code> দিয়েই পাওয়া যায় (<code>redis://redis:6379</code>)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">docker-compose.yml</span><span class="lang">yaml</span></div><pre><code>services:
+  api:
+    build: .
+    ports:
+      - &quot;8000:8000&quot;
+    env_file:
+      - .env
+    environment:
+      # Inside the compose network, Redis is reachable by its service name.
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    command: node --watch app/main.js
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;node&quot;, &quot;-e&quot;, &quot;fetch('http://localhost:8000/health').then(r=&gt;process.exit(r.ok?0:1)).catch(()=&gt;process.exit(1))&quot;]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - &quot;6379:6379&quot;
+</code></pre></div>
+
+  <h4>৭ · টেস্ট — ioredis-mock দিয়ে নেট ছাড়া</h4>
+  <p>আসল Redis ছাড়াই টেস্ট: <code>ioredis-mock</code> দিয়ে in-memory নকল Redis বসাই (setup.js-এ <code>vi.mock('ioredis')</code>)। key না থাকলে 401, usage বাড়ে কিনা, সীমা ছাড়ালে 429 — সব যাচাই।</p>
+  <div class="code"><div class="code-bar"><span class="fname">tests/endpoints.test.js (new)</span><span class="lang">javascript</span></div><pre><code>import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import { app } from '../app/main.js';
+import { settings } from '../app/config.js';
+
+it('rejects a missing api key', async () =&gt; {
+  const r = await request(app).post('/ask').set('X-API-Key', '').send({ question: 'hi' });
+  expect(r.status).toBe(401);
+});
+
+it('tracks token usage', async () =&gt; {
+  await request(app).post('/ask').set('X-API-Key', 'demo-key-123').send({ question: 'hi' });
+  const r = await request(app).get('/usage').set('X-API-Key', 'demo-key-123');
+  expect(r.body.total_tokens).toBe(42);
+});
+
+it('rate limit blocks excess', async () =&gt; {
+  let last;
+  for (let i = 0; i &lt; settings.ratePerMinute + 1; i++) {
+    last = await request(app).post('/ask').set('X-API-Key', 'demo-key-123').send({ question: 'hi' });
+  }
+  expect(last.status).toBe(429);
+});
+</code></pre></div>
+
+  <h4>চালাও</h4>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code># Every call now needs a key:
+curl -X POST http://localhost:8000/ask \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-Key: demo-key-123&quot; \
+  -d &#x27;{&quot;question&quot;: &quot;How long does shipping take?&quot;}&#x27;
+
+# See your usage and estimated cost:
+curl http://localhost:8000/usage -H &quot;X-API-Key: demo-key-123&quot;
+</code></pre></div>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 06</span><h3 class="ptitle">Kubernetes</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">Pods</span><span class="chip">Deployments</span><span class="chip">Services</span><span class="chip">Ingress</span><span class="chip">ConfigMaps</span><span class="chip">Secrets</span><span class="chip">HPA</span><span class="chip">rolling updates</span></div>
+      <div class="meta"><div class="row"><span class="k">Goal</span><span class="goal">Run it with scaling and zero-downtime deploys.</span></div></div>
+      <p class="pdesc"><b>এক মেশিন থেকে cluster।</b> Kubernetes-কে শুধু <i>কী চাই</i> বলি (declarative) — ও নিজে বানায় ও ধরে রাখে। <b>Deployment</b> = ৩ replica; <b>readiness/liveness probe</b> Phase 1-এর <code>/health</code>-এ ping করে; <code>RollingUpdate</code> + <code>maxUnavailable:0</code> = <b>zero-downtime</b> deploy; <b>HPA</b> CPU-ভিত্তিক auto-scale (৩→১০)। config (ConfigMap) আর secret আলাদা, Service দেয় স্থায়ী নাম।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>এক মেশিন থেকে cluster-এ। Kubernetes-কে শুধু <i>কী চাই</i> বলি (declarative) — কতগুলো কপি, কোন config, কোন probe — ও নিজে সেই অবস্থা বানায় ও ধরে রাখে। pod মরলে নতুন বানায়, লোড বাড়লে বাড়ায়।</p>
+
+  <h4>১ · Deployment — হৃদয়</h4>
+  <p>Deployment বলে "৩টা কপি (replica) চাই"। ও একটা ReplicaSet বানায়, সেটা Pod চালায়। <code>strategy: RollingUpdate</code> + <code>maxUnavailable: 0</code> মানে নতুন version আসার সময় পুরোনো pod তখনই মরবে যখন নতুনটা ready — তাই zero-downtime deploy।</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/api.yaml</span><span class="lang">yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-support-api
+  namespace: ai-support
+  labels:
+    app: ai-support-api
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1          # add 1 new pod at a time
+      maxUnavailable: 0    # never drop below the desired count -&gt; zero downtime
+  selector:
+    matchLabels:
+      app: ai-support-api
+  template:
+    metadata:
+      labels:
+        app: ai-support-api
+    spec:
+      containers:
+        - name: api
+          # The image our CI pushed in Phase 4. Pin to a SHA tag in production.
+          image: ghcr.io/YOUR_GITHUB_USER/ai-support-api:latest
+          ports:
+            - containerPort: 8000
+          # Load all config + secrets as environment variables.
+          envFrom:
+            - configMapRef:
+                name: api-config
+            - secretRef:
+                name: api-secrets
+          # Is the pod ready to RECEIVE traffic yet?
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          # Is the pod still ALIVE, or should it be restarted?
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          # requests = what the pod is guaranteed; limits = the ceiling.
+          # The HPA needs &#x27;requests&#x27; set to compute CPU utilisation.
+          resources:
+            requests:
+              cpu: &quot;100m&quot;
+              memory: &quot;256Mi&quot;
+            limits:
+              cpu: &quot;500m&quot;
+              memory: &quot;512Mi&quot;
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-support-api
+  namespace: ai-support
+  labels:
+    app: ai-support-api
+spec:
+  type: ClusterIP
+  selector:
+    app: ai-support-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+</code></pre></div>
+
+  <h4>২ · Probe — Phase 1-এর /health এখানে কাজে লাগল</h4>
+  <p>দুটো probe, দুটো আলাদা প্রশ্ন: <b>readiness</b> — pod কি এখন <i>ট্রাফিক নিতে</i> প্রস্তুত? (না হলে Service ওকে বাদ রাখে)। <b>liveness</b> — pod কি এখনো <i>বেঁচে</i>? (না হলে restart)। দুটোই আমাদের <code>/health</code>-এ ping করে। মনে আছে Docker healthcheck? একই ধারণা, cluster-স্কেলে।</p>
+
+  <h4>৩ · Config আর Secret আলাদা</h4>
+  <p>Phase 3 আর 5-এর সেই নীতি আবার: সাধারণ config (ConfigMap) আর সিক্রেট (Secret) আলাদা। <code>envFrom</code> দিয়ে দুটোই env var হিসেবে container-এ ঢোকে। আসল key কখনো git-এ নয় — <code>kubectl create secret</code> দিয়ে বানাই।</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/configmap.yaml</span><span class="lang">yaml</span></div><pre><code># Non-sensitive config. Same idea as Phase 3&#x27;s env vars, but cluster-wide.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+  namespace: ai-support
+data:
+  OPENAI_MODEL: &quot;gpt-4o-mini&quot;
+  EMBEDDING_MODEL: &quot;text-embedding-3-small&quot;
+  APP_NAME: &quot;AI Support API&quot;
+  # Redis is reached by its Service name inside the cluster.
+  REDIS_URL: &quot;redis://redis:6379/0&quot;
+  RATE_LIMIT_PER_MINUTE: &quot;20&quot;
+</code></pre></div>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/secret.yaml</span><span class="lang">yaml</span></div><pre><code># SECRETS GO HERE -- but do NOT commit a real key to git.
+# In practice, create this from the command line instead of a file:
+#
+#   kubectl create secret generic api-secrets \
+#     --namespace ai-support \
+#     --from-literal=OPENAI_API_KEY=sk-your-real-key
+#
+# Or use Sealed Secrets / External Secrets to keep it out of the repo entirely.
+# This file is only a placeholder so `kubectl apply -f k8s/` works in a demo.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: api-secrets
+  namespace: ai-support
+type: Opaque
+stringData:
+  OPENAI_API_KEY: &quot;REPLACE_ME&quot;
+</code></pre></div>
+
+  <h4>৪ · Service — স্থায়ী ঠিকানা</h4>
+  <p>Pod ক্ষণস্থায়ী — মরে, IP বদলায়। Service একটা স্থির নাম দেয়। তাই আমাদের কোডে <code>redis://redis:6379</code> কাজ করে — <code>redis</code> হলো Redis-এর Service নাম, pod যতবারই বদলাক। API-রও একটা Service আছে (উপরের api.yaml-এ)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/redis.yaml</span><span class="lang">yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: ai-support
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: &quot;50m&quot;
+              memory: &quot;64Mi&quot;
+            limits:
+              cpu: &quot;200m&quot;
+              memory: &quot;128Mi&quot;
+---
+# A Service gives Redis a STABLE name (&quot;redis&quot;) even as its pod is replaced.
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: ai-support
+spec:
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+# NOTE: this Redis is ephemeral (no volume). Fine for rate-limit/usage counters
+# in a demo; for durable data use a StatefulSet + PVC or a managed Redis.
+</code></pre></div>
+
+  <h4>৫ · Ingress — বাইরের দরজা</h4>
+  <p>Service cluster-এর ভেতরের ঠিকানা। বাইরের ইন্টারনেট থেকে আসতে Ingress লাগে — কোন host/path কোন Service-এ যাবে তা ঠিক করে। (এটাই তোমার architecture-এর Nginx/Cloudflare-এর পরের ধাপ।)</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/ingress.yaml</span><span class="lang">yaml</span></div><pre><code># Ingress is the front door: it routes outside traffic to the Service.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-support-api
+  namespace: ai-support
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ai-support-api
+                port:
+                  number: 80
+</code></pre></div>
+
+  <h4>৬ · HPA — নিজে থেকে স্কেল</h4>
+  <p>CPU ৭০%-এর উপরে গেলে HPA নিজে replica বাড়ায় (৩ → সর্বোচ্চ ১০), লোড কমলে কমায়। কাজ করার জন্য Deployment-এ <code>resources.requests</code> থাকা <b>বাধ্যতামূলক</b> — না থাকলে HPA শতাংশ হিসাব করতে পারে না।</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/hpa.yaml</span><span class="lang">yaml</span></div><pre><code># Automatically add/remove API pods based on CPU load.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ai-support-api
+  namespace: ai-support
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ai-support-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70   # aim to keep pods around 70% CPU
+</code></pre></div>
+
+  <h4>চালাও</h4>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code># create the real secret first (never commit it)
+kubectl create secret generic api-secrets -n ai-support \
+  --from-literal=OPENAI_API_KEY=sk-your-real-key
+
+# then apply everything
+kubectl apply -f k8s/
+kubectl get pods -n ai-support -w</code></pre></div>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 07</span><h3 class="ptitle">Monitoring &amp; Observability</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">metrics</span><span class="chip">logs</span><span class="chip">tracing</span><span class="chip">alerts</span></div>
+      <div class="meta"><div class="row"><span class="k">Track</span>requests · errors · latency · token usage · AI cost · response time</div>
+      <div class="row"><span class="k">Goal</span><span class="goal">Know what's happening — and what it costs.</span></div></div>
+      <p class="pdesc"><b>সিস্টেম চলছে, কিন্তু ভেতরটা অন্ধকার।</b> তিন স্তরে আলো: <b>metrics</b> (কত/কত দ্রুত/কত খরচ), <b>logs</b> (কী ঘটল), <b>traces</b> (কোন ধাপে সময় গেল)। AI প্রোডাক্টে আসল metric হলো <b>token ও cost</b> — একটা buggy prompt রাতারাতি বিল দশগুণ করে দেয়। তাই per-tenant token/cost counter (একই সংখ্যা billing + dashboard দুটোতেই), middleware প্রতি request মাপে, Prometheus <code>/metrics</code> থেকে টানে। Alert বসাও <b>cost/error/latency</b>-তে।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>সিস্টেম চলছে, কিন্তু ভেতরটা অন্ধকার। তিন স্তরে আলো জ্বালাব: <b>metrics</b> (সংখ্যা — কত, কত দ্রুত, কত খরচ), <b>logs</b> (কী ঘটল), <b>traces</b> (একটা রিকোয়েস্ট কোথায় সময় নিল)। সবচেয়ে জরুরি — token ও AI cost চোখে রাখা।</p>
+
+  <h4>১ · App-এ Prometheus metrics</h4>
+  <p>দুই ধরনের metric: <b>operational</b> (request count, latency) আর <b>business</b> (token, cost)। AI প্রোডাক্টে cost-টাই আসল — একটা buggy prompt রাতারাতি বিল দশগুণ করে দিতে পারে। তাই tenant-ভিত্তিক token ও cost counter।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/metrics.js</span><span class="lang">javascript</span></div><pre><code>import { Counter, Histogram, register } from 'prom-client';
+import { settings } from './config.js';
+
+// Operational metrics
+export const REQUESTS = new Counter({
+  name: 'http_requests_total',
+  help: 'Total HTTP requests.',
+  labelNames: ['method', 'endpoint', 'status'],
+});
+export const LATENCY = new Histogram({
+  name: 'http_request_duration_seconds',
+  help: 'HTTP request latency in seconds.',
+  labelNames: ['endpoint'],
+});
+
+// Business metrics -- the ones that matter for an AI product.
+export const TOKENS = new Counter({ name: 'llm_tokens_total', help: 'LLM tokens consumed.', labelNames: ['tenant'] });
+export const COST = new Counter({ name: 'llm_cost_usd_total', help: 'Estimated LLM cost in USD.', labelNames: ['tenant'] });
+export const TOOL_CALLS = new Counter({ name: 'agent_tool_calls_total', help: 'Agent tool invocations.', labelNames: ['tool'] });
+
+export { register };
+
+// Feed token + cost numbers into Prometheus, labelled by tenant.
+// Now the same numbers that drive billing also drive the dashboard.
+export function recordLlmUsage(tenantId, tokens) {
+  TOKENS.labels(tenantId).inc(tokens);
+  COST.labels(tenantId).inc((tokens / 1_000_000) * settings.pricePerMillionTokens);
+}
+</code></pre></div>
+
+  <h4>২ · Middleware দিয়ে প্রতিটা রিকোয়েস্ট মাপা + /metrics</h4>
+  <p>একটা middleware সব রিকোয়েস্টকে ঘিরে ধরে — সময় মাপে, গোনে, status লেখে। Prometheus <code>/metrics</code> endpoint থেকে এই সংখ্যাগুলো টেনে নেয়। (এই endpoint Ingress-এ আটকে রাখবে, পাবলিক করবে না।)</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/main.js (added)</span><span class="lang">javascript</span></div><pre><code>import { register, REQUESTS, LATENCY } from './metrics.js';
+
+// Wrap every request: time it, count it, record its status.
+app.use((req, res, next) =&gt; {
+  const start = process.hrtime.bigint();
+  res.on('finish', () =&gt; {
+    const elapsed = Number(process.hrtime.bigint() - start) / 1e9;
+    const endpoint = req.path;
+    LATENCY.labels(endpoint).observe(elapsed);
+    REQUESTS.labels(req.method, endpoint, String(res.statusCode)).inc();
+  });
+  next();
+});
+
+// Prometheus scrapes this endpoint. Keep it off the public Ingress.
+app.get('/metrics', async (req, res) =&gt; {
+  res.set('Content-Type', register.contentType);
+  res.end(await register.metrics());
+});</code></pre></div>
+
+  <h4>৩ · token ও cost কোথায় গোনা হয়</h4>
+  <p>মনে আছে Phase 5-এর <code>recordUsage</code>? সেখানেই এক লাইন যোগ করেছি — Redis-এ বিলের হিসাব রাখার পাশাপাশি Prometheus-এও পাঠায়। একই সংখ্যা দুই কাজে: billing আর dashboard।</p>
+
+  <h4>৪ · Kubernetes-কে scrape করতে বলা</h4>
+  <p>ServiceMonitor (Prometheus Operator) বলে দেয় কোন Service-এর <code>/metrics</code> কত সেকেন্ড পরপর টানতে হবে। এজন্যই api Service-এর port-টার নাম দিয়েছি <code>http</code>।</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/servicemonitor.yaml</span><span class="lang">yaml</span></div><pre><code># Tells the Prometheus Operator to scrape our /metrics endpoint.
+# (Requires kube-prometheus-stack / Prometheus Operator installed.)
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ai-support-api
+  namespace: ai-support
+  labels:
+    # Match the label your Prometheus instance selects ServiceMonitors by.
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: ai-support-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+</code></pre></div>
+
+  <h4>৫ · Grafana — যে PromQL দিয়ে dashboard বানাবে</h4>
+  <p>Grafana নিজে কিছু গোনে না, Prometheus-কে প্রশ্ন করে। মূল প্যানেলগুলোর query:</p>
+  <div class="code"><div class="code-bar"><span class="fname">PromQL</span><span class="lang">promql</span></div><pre><code># requests per second
+sum(rate(http_requests_total[5m]))
+
+# error rate (5xx share of all requests)
+sum(rate(http_requests_total{status=~&quot;5..&quot;}[5m]))
+  / sum(rate(http_requests_total[5m]))
+
+# p95 latency per endpoint
+histogram_quantile(0.95,
+  sum(rate(http_request_duration_seconds_bucket[5m])) by (le, endpoint))
+
+# AI cost in the last 24h, per tenant
+sum by (tenant) (increase(llm_cost_usd_total[24h]))</code></pre></div>
+
+  <h4>৬ · Logs ও Traces</h4>
+  <p>Middleware প্রতিটা রিকোয়েস্টে একটা structured (JSON) log line দেয় — যেটা cluster-এ Loki/ELK সংগ্রহ করে, খোঁজা যায়:</p>
+  <div class="code"><div class="code-bar"><span class="fname">stdout</span><span class="lang">json</span></div><pre><code>{&quot;event&quot;: &quot;request&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/ask&quot;, &quot;status&quot;: 200, &quot;latency_ms&quot;: 812.4}</code></pre></div>
+  <p><b>Tracing</b> হলো পরের স্তর: একটা রিকোয়েস্ট Express → OpenAI → Redis-এ ঠিক কোথায় কত সময় নিল, তা দেখায়। OpenTelemetry দিয়ে Express auto-instrument করে Tempo/Jaeger-এ পাঠানো যায় — metrics "কত খারাপ" বলে, trace বলে "কেন"।</p>
+
+  <h4>মনে রাখো</h4>
+  <p>Alert সেট করো এমন জিনিসে যা <i>ব্যবসায় লাগে</i>: error rate &gt; ১%, p95 latency &gt; ২s, অথবা দৈনিক AI cost একটা সীমা ছাড়ালে। শেষেরটা AI SaaS-এ বিশেষভাবে জরুরি — খরচ নীরবে বাড়ে।</p>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 08</span><h3 class="ptitle">GitOps</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">ArgoCD</span><span class="chip">sync</span><span class="chip">rollback</span><span class="chip">promotion</span><span class="chip">environments</span><span class="chip">Kustomize</span></div>
+      <div class="meta"><div class="row"><span class="k">Flow</span>Git push → ArgoCD → cluster updated.</div>
+      <div class="row"><span class="k">Goal</span><span class="goal">Auditable, reversible deployments.</span></div></div>
+      <p class="pdesc"><b>deploy উল্টে দেওয়া।</b> আগে CI cluster-এ push করত (CI-র হাতে cluster চাবি = ঝুঁকি)। GitOps-এ <b>Git একমাত্র সত্য</b>, ArgoCD cluster থেকে <b>pull</b> করে মিলিয়ে রাখে (<code>selfHeal</code>, <code>prune</code>)। CI <i>artifact বানায়</i>, CD <i>Git থেকে deploy করে</i> — আলাদা। environment ভাগ Kustomize base+overlay-তে; promote = tag বদলানো PR; <b>rollback = <code>git revert</code></b>। প্রতি change auditable commit।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>এতদিন deploy করতে <code>kubectl apply</code> চালাতে — হাতে, বা CI থেকে cluster-এ ঢুকে। GitOps সেটা উল্টে দেয়: <b>Git হলো একমাত্র সত্য</b>, আর একটা controller (ArgoCD) cluster-এর ভেতরে বসে ক্রমাগত মিলিয়ে রাখে cluster = Git। তুমি cluster-এ push করো না; তুমি Git-এ commit করো।</p>
+
+  <h4>১ · কেন এটা ভালো (push বনাম pull)</h4>
+  <p>Phase 4-এ CI cluster-এ deploy করত মানে CI-র হাতে cluster-এর চাবি থাকত — ঝুঁকিপূর্ণ। GitOps-এ ArgoCD cluster-<i>এর ভেতর থেকে</i> Git টেনে আনে (pull)। ফল: প্রতিটা পরিবর্তন একটা commit (auditable), যেকোনো সময় <code>git revert</code> (reversible), আর বাইরের কারো হাতে cluster credential থাকে না।</p>
+
+  <h4>২ · ArgoCD Application — হৃদয়</h4>
+  <p>এই একটা manifest বলে দেয়: কোন repo, কোন path, কোন cluster। <code>selfHeal: true</code> মানে কেউ হাতে cluster বদলালে ArgoCD সেটা আবার Git-এর অবস্থায় ফিরিয়ে আনে। <code>prune: true</code> মানে Git থেকে মুছে ফেলা resource cluster থেকেও মুছবে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">argocd/production.yaml</span><span class="lang">yaml</span></div><pre><code># ArgoCD watches this repo path and keeps the cluster matching it.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ai-support-production
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_GITHUB_USER/ai-support-api
+    targetRevision: main
+    path: deploy/overlays/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-support
+  syncPolicy:
+    automated:
+      prune: true       # delete resources removed from Git
+      selfHeal: true    # undo any manual change made directly to the cluster
+</code></pre></div>
+
+  <h4>৩ · Environment management — Kustomize</h4>
+  <p>staging আর production-এ কোড এক, কিন্তু কিছু জিনিস আলাদা (replica সংখ্যা, image tag, namespace)। সব ম্যানিফেস্ট দুবার লেখার বদলে: একটা <b>base</b> (আমাদের <code>k8s/</code>) আর প্রতি environment-এ ছোট <b>overlay</b> যা শুধু পার্থক্যটুকু patch করে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">k8s/kustomization.yaml</span><span class="lang">yaml</span></div><pre><code># Makes k8s/ a reusable Kustomize &quot;base&quot; that overlays can build on.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - redis.yaml
+  - api.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - servicemonitor.yaml
+</code></pre></div>
+  <div class="code"><div class="code-bar"><span class="fname">deploy/overlays/production/kustomization.yaml</span><span class="lang">yaml</span></div><pre><code># Production environment. Promoting a release = changing newTag below in a PR.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ai-support
+resources:
+  - ../../../k8s
+images:
+  - name: ghcr.io/YOUR_GITHUB_USER/ai-support-api
+    newTag: v1.0.0
+replicas:
+  - name: ai-support-api
+    count: 3
+</code></pre></div>
+
+  <h4>৪ · Promotion — image tag-ই হাতল</h4>
+  <p>Phase 4-এ CI প্রতি কোড থেকে sha-tagged image বানিয়ে registry-তে রাখত — মনে আছে? এখন সেই tag-ই deploy-এর হাতল। staging-এ পরীক্ষিত একটা version production-এ "promote" করা মানে শুধু production overlay-তে tag বদলানো, একটা PR দিয়ে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">promotion</span><span class="lang">yaml</span></div><pre><code># Promote: bump the production image tag in Git (via a PR).
+# deploy/overlays/production/kustomization.yaml
+images:
+  - name: ghcr.io/YOUR_GITHUB_USER/ai-support-api
+    newTag: v1.1.0        # was v1.0.0
+
+# Merge the PR -&gt; ArgoCD notices the change -&gt; rolls it out. No kubectl.</code></pre></div>
+
+  <h4>৫ · Rollback — Git পেছনে নেওয়া</h4>
+  <p>কিছু ভাঙলে আতঙ্কে cluster-এ হাত দিও না। শুধু খারাপ commit-টা revert করো — ArgoCD নিজে আগের অবস্থায় ফিরিয়ে নেবে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code># Rollback is just Git going backwards:
+git revert &lt;bad-commit&gt;
+git push            # ArgoCD syncs the cluster back to the previous state
+
+# (Or use the ArgoCD UI: History -&gt; pick a previous synced revision.)</code></pre></div>
+
+  <h4>পুরো ছবিটা</h4>
+  <p>CI (Phase 4) আর CD (এখন) এখন আলাদা: CI <i>artifact বানায়</i> (image push), CD <i>Git থেকে deploy করে</i>। মাঝখানে Git — একটাই সত্য, পুরো ইতিহাস সহ। <code>git push → ArgoCD → cluster updated</code>।</p>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 09</span><h3 class="ptitle">Advanced Agent Systems</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">agent architecture</span><span class="chip">tool calling</span><span class="chip">multi-agent</span><span class="chip">long-term memory</span><span class="chip">tool orchestration</span><span class="chip">agent eval</span></div>
+      <div class="meta"><div class="row"><span class="k">Goal</span><span class="goal">From "answers questions" to "gets work done."</span></div></div>
+      <p class="pdesc"><b>"উত্তর দেওয়া" থেকে "কাজ করা"।</b> agent নিজে সিদ্ধান্ত নেয় কোন tool লাগবে (FAQ/order/product), <b>ReAct loop</b>-এ ধাপে ধাপে কাজ করে — <code>maxSteps</code> safety valve যাতে বিভ্রান্ত agent চিরকাল token না পোড়ায়। স্মৃতি <b>Redis</b>-এ tenant-namespaced (TTL ৭ দিন)। বড় হলে router দিয়ে <b>multi-agent</b> specialist-এ ভাগ। agent non-deterministic — তাই <b>eval</b> দিয়ে pass-rate track করা জরুরি (regression-এর মতো ধরা পড়ে)।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>এতক্ষণ অ্যাপ প্রশ্নের উত্তর দিত। Agent <i>নিজে সিদ্ধান্ত নেয়</i> কোন tool লাগবে, একাধিক ধাপে কাজ করে, আর কথা মনে রাখে। "উত্তর দেওয়া" থেকে "কাজ করা"-তে উত্তরণ।</p>
+
+  <h4>১ · Tools — agent-কে যা করতে দিই</h4>
+  <p>তিনটে tool: FAQ খোঁজা, order দেখা, product খোঁজা। প্রতিটার একটা JSON schema মডেলকে দিই — মডেল ওই schema দেখে বোঝে কোনটা কখন ডাকবে, কী argument লাগবে। (এখানে demo data, production-এ আসল DB।)</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/tools.js</span><span class="lang">javascript</span></div><pre><code>import { store } from './knowledge.js';
+import { embedTexts } from './llm.js';
+
+// Demo data. In production these would hit your real DB / order service.
+const ORDERS = {
+  '1001': { status: 'shipped', eta: '2 days' },
+  '1002': { status: 'processing', eta: '5 days' },
+};
+const PRODUCTS = [
+  { name: 'Wireless Mouse', price: 24.99 },
+  { name: 'Mechanical Keyboard', price: 79.0 },
+  { name: 'USB-C Hub', price: 39.5 },
+];
+
+// Return the most relevant FAQ entries as raw context for the agent.
+export async function searchFaq({ query }) {
+  const embedding = (await embedTexts([query]))[0];
+  const hits = store.search(embedding, 3);
+  return hits.map(({ doc }) =&gt; `${doc.question} -&gt; ${doc.answer}`).join('\n');
+}
+
+export async function lookupOrder({ order_id }) {
+  const order = ORDERS[order_id];
+  if (!order) return `No order found with id ${order_id}.`;
+  return `Order ${order_id}: ${order.status}, estimated delivery in ${order.eta}.`;
+}
+
+export async function searchProducts({ query }) {
+  const matches = PRODUCTS.filter((p) =&gt; p.name.toLowerCase().includes(query.toLowerCase()));
+  if (matches.length === 0) return 'No matching products found.';
+  return matches.map((p) =&gt; `${p.name} ($${p.price})`).join('; ');
+}
+
+// What we hand to the model so it knows which tools exist and how to call them.
+export const TOOLS_SCHEMA = [
+  {
+    type: 'function',
+    function: {
+      name: 'search_faq',
+      description: 'Search the support FAQ for policies, shipping, returns, account help.',
+      parameters: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'lookup_order',
+      description: 'Look up the status of a customer order by its ID.',
+      parameters: { type: 'object', properties: { order_id: { type: 'string' } }, required: ['order_id'] },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'search_products',
+      description: 'Search the product catalog by keyword.',
+      parameters: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
+    },
+  },
+];
+
+// Maps a tool name to the function that runs it.
+export const DISPATCH = {
+  search_faq: searchFaq,
+  lookup_order: lookupOrder,
+  search_products: searchProducts,
+};
+</code></pre></div>
+
+  <h4>২ · Agent loop — হৃদয় (ReAct)</h4>
+  <p>চক্র: মডেলকে জিজ্ঞেস করো → ও tool চাইলে চালাও → ফলাফল ফেরত দাও → আবার জিজ্ঞেস করো। যতক্ষণ না ও plain উত্তর দেয়। <code>max_steps</code> একটা safety valve — বিভ্রান্ত agent যেন চিরকাল ঘুরতে না থাকে (token পোড়ায়)।</p>
+  <p>Note: <code>chatCompletionRaw</code> হলো <code>llm.js</code>-এ যোগ করা একটা helper — <code>chatCompletion</code>-এর মতোই, কিন্তু <code>tools</code> পাঠায় ও পুরো raw response ফেরত দেয় (যাতে <code>tool_calls</code> পড়া যায়)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/agent.js</span><span class="lang">javascript</span></div><pre><code>import { chatCompletionRaw } from './llm.js';
+import { TOOL_CALLS } from './metrics.js';
+import { DISPATCH, TOOLS_SCHEMA } from './tools.js';
+
+const AGENT_SYSTEM =
+  'You are a customer support agent for an online store. Use the available ' +
+  'tools to look up real information (FAQ, order status, products) before ' +
+  'answering. Never invent order details or policies. When you have enough ' +
+  'information, give a short, friendly final answer.';
+
+// Loop: ask the model -&gt; run any tools it requests -&gt; feed results back.
+// Stops when the model returns a plain answer (no tool calls) or after
+// maxSteps (a safety valve so a confused agent can't loop forever).
+export async function runAgent(messages, maxSteps = 4) {
+  let totalTokens = 0;
+  const toolsUsed = [];
+
+  for (let step = 0; step &lt; maxSteps; step++) {
+    const response = await chatCompletionRaw(messages, TOOLS_SCHEMA);
+    totalTokens += response.usage ? response.usage.total_tokens : 0;
+    const message = response.choices[0].message;
+
+    // No tool calls -&gt; the model is done; this is the final answer.
+    if (!message.tool_calls || message.tool_calls.length === 0) {
+      return { answer: message.content || '', toolsUsed, totalTokens };
+    }
+
+    // Record the model's tool-calling turn, then run each tool.
+    messages.push(message);
+    for (const call of message.tool_calls) {
+      const name = call.function.name;
+      const args = JSON.parse(call.function.arguments || '{}');
+      toolsUsed.push(name);
+      TOOL_CALLS.labels(name).inc();
+
+      const fn = DISPATCH[name];
+      const result = fn ? await fn(args) : `Unknown tool: ${name}`;
+
+      // Feed the tool's output back so the model can use it.
+      messages.push({ role: 'tool', tool_call_id: call.id, content: result });
+    }
+  }
+
+  return {
+    answer: "I'm having trouble completing that. Let me connect you to a human agent.",
+    toolsUsed,
+    totalTokens,
+  };
+}
+</code></pre></div>
+
+  <h4>৩ · Long-term memory — Redis-এ</h4>
+  <p>মনে আছে Phase 5-এর Redis? এখন সেটাই agent-এর স্মৃতি। প্রতি (tenant, session)-এর কথোপকথন আলাদা key-তে, tenant দিয়ে namespaced — এক customer অন্যের স্মৃতি দেখতে পায় না। ৭ দিন পর নিজে মুছে যায় (TTL)।</p>
+  <div class="code"><div class="code-bar"><span class="fname">app/memory.js</span><span class="lang">javascript</span></div><pre><code>import { getRedis } from './redis.js';
+
+const MAX_TURNS = 10; // how many recent messages to remember
+const TTL_SECONDS = 60 * 60 * 24 * 7; // forget a conversation after 7 days
+
+// Namespaced by tenant -&gt; one customer can never read another's memory.
+function key(tenantId, sessionId) {
+  return `memory:${tenantId}:${sessionId}`;
+}
+
+// Load the recent conversation so the agent remembers across turns.
+export async function loadHistory(tenantId, sessionId) {
+  const raw = await getRedis().lrange(key(tenantId, sessionId), -MAX_TURNS, -1);
+  return raw.map((item) =&gt; JSON.parse(item));
+}
+
+// Save new messages and keep only the most recent MAX_TURNS.
+export async function appendMessages(tenantId, sessionId, messages) {
+  const redis = getRedis();
+  const k = key(tenantId, sessionId);
+  for (const message of messages) {
+    await redis.rpush(k, JSON.stringify(message));
+  }
+  await redis.ltrim(k, -MAX_TURNS, -1);
+  await redis.expire(k, TTL_SECONDS);
+}
+</code></pre></div>
+
+  <h4>৪ · /agent endpoint</h4>
+  <p>স্মৃতি লোড করো → agent চালাও → নতুন turn সংরক্ষণ করো → usage গোনো। লক্ষ করো: শুধু পঠনযোগ্য turn (user + final answer) সংরক্ষণ করি, ভেতরের tool-চ্যাট নয় — স্মৃতি পরিষ্কার থাকে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">terminal</span><span class="lang">bash</span></div><pre><code># Ask the agent -- it decides which tool to call:
+curl -X POST http://localhost:8000/agent \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;X-API-Key: demo-key-123&quot; \
+  -d &#x27;{&quot;session_id&quot;: &quot;s1&quot;, &quot;message&quot;: &quot;Where is order 1001?&quot;}&#x27;
+
+# response: {&quot;answer&quot;: &quot;...&quot;, &quot;tools_used&quot;: [&quot;lookup_order&quot;], ...}</code></pre></div>
+
+  <h4>৫ · Multi-agent — বিশেষজ্ঞে ভাগ</h4>
+  <p>একটা agent-এ অনেক tool ঠেসে দিলে সে বিভ্রান্ত হয়। বদলে: একটা router প্রশ্ন দেখে ঠিক specialist-এ পাঠায় (support / sales / general), প্রতিটার নিজস্ব prompt ও toolset। প্রতিটা specialist আসলে ভিন্ন system prompt দিয়ে চালানো একই <code>runAgent</code>।</p>
+  <div class="code"><div class="code-bar"><span class="fname">concept</span><span class="lang">javascript</span></div><pre><code>// Multi-agent: a router picks a specialist, each with its own tools/prompt.
+function route(message) {
+  if (message.includes('order') || message.includes('refund')) return 'support_agent';
+  if (message.includes('buy') || message.includes('product')) return 'sales_agent';
+  return 'general_agent';
+}
+// Each specialist is just runAgent() with a different system prompt + toolset.</code></pre></div>
+
+  <h4>৬ · Evaluation ও observability</h4>
+  <p>Agent অ-নিশ্চিত (non-deterministic) — তাই "চলছে" যথেষ্ট নয়, "ঠিক কাজ করছে" মাপতে হবে। একগুচ্ছ পরীক্ষা-কেস: সঠিক tool ডাকল কিনা, উত্তর grounded কিনা। pass-rate metric সময়ের সাথে track করো — regression test-fail-এর মতো ধরা পড়বে।</p>
+  <div class="code"><div class="code-bar"><span class="fname">concept</span><span class="lang">javascript</span></div><pre><code>// Agent eval: a fixed set of cases with an expected tool + answer check.
+const CASES = [
+  { msg: 'where is order 1001?', expectTool: 'lookup_order' },
+  { msg: 'what is your return policy?', expectTool: 'search_faq' },
+];
+// Run each, assert the right tool fired and the answer is grounded.
+// Track a pass-rate metric over time -- regressions show up like test failures.</code></pre></div>
+  <p>Observability Phase 7-এই তৈরি: <code>agent_tool_calls_total</code> metric দেখায় কোন tool কতবার ডাকা হচ্ছে, আর trace দেখায় একটা agent-রান কোথায় সময় নিল।</p>
+</div>
+
+    </div></div>
+
+    <div class="phase has-lesson"><div class="card">
+      <div class="phase-head"><span class="pnum">PHASE 10</span><h3 class="ptitle">Capstone — Production AI SaaS Platform</h3><span class="badge ready">✓ lesson</span></div>
+      <div class="chips"><span class="chip">Cloudflare</span><span class="chip">Nginx</span><span class="chip">Express</span><span class="chip">Redis</span><span class="chip">Vector store</span><span class="chip">Kubernetes</span><span class="chip">ArgoCD</span></div>
+      <div class="meta"><div class="row"><span class="k">Goal</span><span class="goal">Everything working together, in production.</span></div></div>
+      <p class="pdesc"><b>নতুন কোড নয় — ৯টা phase একসাথে এক platform।</b> একটা request-এর পুরো পথ: User → Cloudflare (TLS/DDoS) → Ingress → <b>Express</b> (auth → rate-limit → RAG/agent → tools) → OpenAI/Redis/Vector store। metrics Prometheus/Grafana-তে, গোটাটা <b>Kubernetes</b>-এ চলে, <b>ArgoCD</b> Git থেকে deploy করে। প্রতিটা টুকরো পরেরটার ভিত্তি ছিল — এটাই production AI SaaS।</p>
+      
+<div class="lesson">
+  <h4>লক্ষ্য</h4>
+  <p>নতুন কোড নয় — নয়টা phase একসাথে একটা সম্পূর্ণ platform হিসেবে দেখা। নিচের ছবিতে: একটা রিকোয়েস্ট কোন পথে যায়, কে কাকে ডাকে, কে দেখছে, কীভাবে deploy হয় — সব এক ফ্রেমে।</p>
+  
+<svg viewBox="0 0 760 560" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;display:block;margin:10px auto" role="img" aria-label="Architecture diagram">
+<style>
+  .box{fill:#fff;stroke:var(--line);stroke-width:1.5}
+  .hi{stroke:var(--pipe);stroke-width:2}
+  .t{font-family:var(--sans);fill:var(--ink);font-size:13px;font-weight:600}
+  .sub{font-family:var(--mono);fill:var(--muted);font-size:10px}
+  .lbl{font-family:var(--mono);fill:var(--pipe);font-size:10px}
+  line,path.arrow{stroke:var(--pipe);stroke-width:1.5;fill:none}
+</style>
+<defs>
+  <marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 Z" fill="var(--pipe)"/>
+  </marker>
+</defs>
+<rect class="box" x="300" y="14" width="130" height="34" rx="8"/>
+<text class="t" x="365" y="36" text-anchor="middle">User</text>
+<rect class="box" x="290" y="74" width="150" height="34" rx="8"/>
+<text class="t" x="365" y="96" text-anchor="middle">Cloudflare</text>
+<rect class="box" x="290" y="134" width="150" height="34" rx="8"/>
+<text class="t" x="365" y="156" text-anchor="middle">Nginx / Ingress</text>
+<rect class="box hi" x="252" y="196" width="226" height="80" rx="10"/>
+<text class="t" x="365" y="222" text-anchor="middle">Express</text>
+<text class="sub" x="365" y="242" text-anchor="middle">auth | rate limit</text>
+<text class="sub" x="365" y="258" text-anchor="middle">RAG | agent | tools</text>
+<line x1="365" y1="48" x2="365" y2="72" marker-end="url(#ah)"/>
+<line x1="365" y1="108" x2="365" y2="132" marker-end="url(#ah)"/>
+<line x1="365" y1="168" x2="365" y2="194" marker-end="url(#ah)"/>
+<rect class="box" x="60" y="330" width="160" height="48" rx="8"/>
+<text class="t" x="140" y="352" text-anchor="middle">OpenAI</text>
+<text class="sub" x="140" y="368" text-anchor="middle">LLM + embeddings</text>
+<rect class="box" x="285" y="330" width="160" height="48" rx="8"/>
+<text class="t" x="365" y="352" text-anchor="middle">Redis</text>
+<text class="sub" x="365" y="368" text-anchor="middle">limits | usage | memory</text>
+<rect class="box" x="510" y="330" width="160" height="48" rx="8"/>
+<text class="t" x="590" y="352" text-anchor="middle">Vector store</text>
+<text class="sub" x="590" y="368" text-anchor="middle">RAG / FAQ</text>
+<path class="arrow" d="M340,276 C300,300 200,305 142,328" marker-end="url(#ah)"/>
+<line x1="365" y1="276" x2="365" y2="328" marker-end="url(#ah)"/>
+<path class="arrow" d="M390,276 C440,300 540,305 588,328" marker-end="url(#ah)"/>
+<rect class="box" x="560" y="196" width="170" height="34" rx="8"/>
+<text class="t" x="645" y="218" text-anchor="middle">Prometheus</text>
+<rect class="box" x="560" y="244" width="170" height="34" rx="8"/>
+<text class="t" x="645" y="266" text-anchor="middle">Grafana</text>
+<path class="arrow" d="M478,216 C520,212 535,212 558,213" marker-end="url(#ah)"/>
+<text class="lbl" x="512" y="205" text-anchor="middle">/metrics</text>
+<line x1="645" y1="230" x2="645" y2="242" marker-end="url(#ah)"/>
+<rect class="box" x="60" y="436" width="350" height="46" rx="8"/>
+<text class="t" x="235" y="458" text-anchor="middle">Kubernetes</text>
+<text class="sub" x="235" y="474" text-anchor="middle">HPA | rolling updates | probes</text>
+<rect class="box" x="430" y="436" width="270" height="46" rx="8"/>
+<text class="t" x="565" y="458" text-anchor="middle">Git -&gt; ArgoCD -&gt; cluster</text>
+<text class="sub" x="565" y="474" text-anchor="middle">GitOps</text>
+<text class="sub" x="380" y="516" text-anchor="middle" style="font-size:11px">runs on Kubernetes; GitOps keeps the cluster in sync with Git</text>
+</svg>
+
+
+  <h4>একটা /agent রিকোয়েস্টের যাত্রা</h4>
+  <p>User → Cloudflare (TLS, DDoS) → Ingress (cluster-এ রুট) → Express। ভেতরে: API key যাচাই (auth middleware), মিনিটের সীমা চেক (Redis), তারপর agent loop — মডেল tool চায়, Vector store / OpenAI / order-data থেকে তথ্য আসে, কথোপকথন Redis-এ জমে, token ও cost গোনা হয়। পুরো পথের metrics Prometheus-এ যায়, Grafana দেখায়। গোটা জিনিস Kubernetes-এ চলে, ArgoCD Git থেকে deploy করে।</p>
+
+  <h4>Capstone-এর ৬টা feature কোথায় বানানো হলো</h4>
+  <p><b>Chat assistant</b> → <code>/chat</code>, <code>/agent</code></p>
+  <p><b>FAQ search</b> → <code>/faq</code> (Phase 2-এর RAG)</p>
+  <p><b>Order lookup</b> → agent tool <code>lookup_order</code> (Phase 9)</p>
+  <p><b>Product search</b> → agent tool <code>search_products</code> (Phase 9)</p>
+  <p><b>Human handoff</b> → RAG ও agent prompt-এর "connect to a human" fallback + agent-এর <code>max_steps</code> safety valve</p>
+  <p><b>Analytics dashboard</b> → <code>/usage</code> + Grafana-তে token/cost metric (Phase 5 + 7)</p>
+
+  <h4>সম্পূর্ণ repo</h4>
+  <div class="code"><div class="code-bar"><span class="fname">project tree</span><span class="lang">text</span></div><pre><code>ai-support-api/
+├── app/        Express app: config · schemas · llm · rag · agent · tools
+│               memory · auth · limits · usage · metrics · main
+├── data/       faq.json  (the knowledge base)
+├── tests/      vitest suite (OpenAI + Redis mocked)
+├── k8s/        Kubernetes manifests (Kustomize base)
+├── deploy/     per-env overlays: staging, production
+├── argocd/     ArgoCD Applications
+├── .github/    CI pipeline (test -&gt; lint -&gt; build -&gt; push)
+└── Dockerfile · docker-compose.yml · package.json · eslint.config.js</code></pre></div>
+
+  <h4>তুমি যা বানালে</h4>
+  <p>একটা সত্যিকারের AI SaaS: validated ও async API, নিজের ডেটায় grounded উত্তর, tool-চালিত agent, multi-tenant auth, rate limit, usage billing — containerized, CI-তে tested, Kubernetes-এ scaled, Prometheus-এ observed, ArgoCD দিয়ে GitOps-এ deployed। প্রতিটা টুকরো পরেরটার ভিত্তি ছিল।</p>
+
+  <h4>এরপর কোথায়</h4>
+  <p>In-memory vector store → আসল vector DB (Qdrant/pgvector); durable order/customer ডেটার জন্য PostgreSQL; labelled test-set দিয়ে পূর্ণাঙ্গ agent-eval pipeline; OpenTelemetry দিয়ে distributed tracing। আর মনে রেখো — MLflow/KServe শুধু তখনই, যদি নিজের মডেল train/host করো (সেই optional fork)।</p>
+</div>
+
+    </div></div>
+
+  </div>
+
+  <div class="fork"><div class="fork-card">
+    <div class="phase-head"><span class="pnum">OPTIONAL FORK</span><h3 class="ptitle">MLOps &amp; self-hosted models</h3></div>
+    <p class="sec-sub" style="margin-top:10px">Only if you start <b>training or hosting your own models</b>. With an OpenAI-backed stack you're an API consumer — these won't touch your day-to-day.</p>
+    <div class="meta" style="margin-top:16px">
+      <p class="fork-item"><b>MLflow</b> — experiment tracking, model registry, versioning, promotion.</p>
+      <p class="fork-item"><b>KServe</b> — InferenceService, autoscaling, traffic splitting, canary.</p>
+    </div>
+  </div></div>
+
+  <div class="sec-label">Beyond the capstone</div>
+  <h2 class="sec-title">Phase 11 · Production hardening</h2>
+  <p class="sec-sub">Roadmap শেখায় কীভাবে <i>বানাতে</i> হয়; এগুলো লাগে real production-এ <i>টিকে থাকতে</i>। teaching scope-এর বাইরে, কিন্তু আসল AI SaaS-এ এগুলোই আগে কামড়ায়। <span class="flag" style="font-family:var(--mono);font-size:9.5px;color:var(--ship);background:#E6F6F2;border:1px solid #BFE6DD;padding:1px 6px;border-radius:999px">Phase 10-এ flagged</span> = doc নিজেই "এরপর কোথায়"-তে উল্লেখ করেছে।</p>
+
+  <div class="top3"><b>আগে যা কামড়াবে (top-3):</b> ① response <b>streaming</b> (নইলে chat UX dead), ② <b>durable billing DB</b> (ephemeral Redis = টাকার হিসাব হারানো), ③ OpenAI call-এ <b>retry + cost hard-cap</b>।</div>
+
+  <div class="harden">
+    <div class="gap-h"><span class="dot" style="background:#DC2626"></span>AI-specific — তোমার প্রোডাক্টের কোর, সবচেয়ে বড় miss</div>
+    <ul class="gap-list">
+      <li><b>Streaming (SSE)</b> — মডেল token-by-token generate করে, কিন্তু <code>/chat</code> পুরো উত্তর তৈরি হওয়া পর্যন্ত (৫–২০s) block করে রাখে — user blank screen দেখে, ChatGPT-র feel মরে যায়। <i>ফিক্স:</i> OpenAI <code>stream: true</code>, Express-এ <code>text/event-stream</code> হিসেবে chunk flush করা।</li>
+      <li><b>Retry + backoff + timeout + fallback</b> — OpenAI call নেটওয়ার্ক-নির্ভর, মাঝে মাঝে 429/500/timeout দেয়। এখন এক blip = user-এর কাছে 502, অথচ ০.৫s পরে retry করলে সফল হতো। <i>ফিক্স:</i> exponential backoff সহ ২–৩ retry, hard timeout, provider down হলে fallback model বা cached answer।</li>
+      <li><b>Cost hard-cap</b> — Phase 5/7-এ তুমি usage শুধু <i>মাপো</i> ও <i>alert</i> দাও; কিন্তু alert আসতে আসতে একটা bug বা abuse হাজার ডলার পুড়িয়ে দেয়। <i>ফিক্স:</i> প্রতি call-এর আগে tenant-এর running cost চেক, ceiling ছাড়ালে 402/429 দিয়ে block।</li>
+      <li><b>Prompt injection defense</b> — user input বা retrieved doc-এ লুকানো নির্দেশ ("ignore previous instructions…") মডেলকে hijack করতে পারে, বা output-এ অন্যের PII/secret বেরোতে পারে। RAG শুধু grounded রাখে, এটা আটকায় না। <i>ফিক্স:</i> untrusted content delimiter-এ আলাদা, input sanitization, output moderation API, PII redaction।</li>
+      <li><b>Semantic / prompt caching</b> — সাপোর্ট bot-এ ৩০–৫০% প্রশ্ন প্রায় একই, অথচ প্রতিবার full LLM call = অপচয় টাকা + latency। <i>ফিক্স:</i> Redis-এ response cache (exact key, বা embedding similarity দিয়ে semantic match)।</li>
+      <li><b>Context-window management</b> — চ্যাট লম্বা হলে পুরো history পাঠানো যায় না (token limit + খরচ বাড়ে)। crude ১০-turn trim গুরুত্বপূর্ণ early context হারায়, আবার বড় turn-এ limit ছাড়ায়। <i>ফিক্স:</i> token-budget অনুযায়ী trim + পুরোনো অংশ summarize।</li>
+    </ul>
+
+    <div class="gap-h"><span class="dot" style="background:#DC2626"></span>Data &amp; durability — money data হারানো যাবে না</div>
+    <ul class="gap-list">
+      <li><b>Durable DB (Postgres)</b> — এখন billing/usage/tenant/order সব <b>ephemeral Redis</b>-এ, যেটা pod restart-এ মুছে যায়। টাকার হিসাব হারানো মানে ভুল invoice ও customer dispute। <i>ফিক্স:</i> Postgres = source-of-truth, Redis শুধু cache/counter।<span class="flag">Phase 10-এ flagged</span></li>
+      <li><b>Migrations + seed</b> — হাতে SQL চালালে env-গুলো diverge করে, rollback অসম্ভব। <i>ফিক্স:</i> Prisma/Drizzle migration, CI/CD-তে auto-apply, repeatable seed script।</li>
+      <li><b>Real vector DB</b> — হাজার doc হলে in-memory store boot-এ embed করা ধীর ও ভঙ্গুর, persist হয় না, scale করে না। <i>ফিক্স:</i> Qdrant/pgvector, document chunking, embedding একবার compute করে cache + re-index pipeline।<span class="flag">Phase 10-এ flagged</span></li>
+    </ul>
+
+    <div class="gap-h"><span class="dot" style="background:#C2410C"></span>Security &amp; reliability</div>
+    <ul class="gap-list">
+      <li><b>Image scan + sign</b> — base image বা npm dep-এ known CVE থাকলে তুমি জানবেই না; supply-chain attack-এ কেউ image বদলে দিতে পারে। <i>ফিক্স:</i> CI-তে Trivy scan, cosign দিয়ে sign + SBOM, Dependabot/Snyk dep-alert।</li>
+      <li><b>Secrets at scale</b> — <code>kubectl create secret</code> দিয়ে hand-managed key leak/stale হয়, কে কবে দেখল track নেই। <i>ফিক্স:</i> Vault/External Secrets, auto-rotation, audit log।</li>
+      <li><b>End-user auth + billing</b> — এখন শুধু তুমি হাতে API-key দাও (B2B)। self-serve SaaS হতে গেলে customer-এর identity, session ও payment লাগে। <i>ফিক্স:</i> JWT/OAuth login, signup flow, Stripe subscription + webhook।</li>
+      <li><b>Graceful shutdown</b> — SIGTERM পেলে pod হঠাৎ মরলে in-flight request fail করে — Phase 6-এর zero-downtime দাবি ভাঙে। <i>ফিক্স:</i> SIGTERM handler → <code>server.close()</code> → drain → exit, সাথে K8s <code>preStop</code> + <code>terminationGracePeriod</code>।</li>
+      <li><b>Deep <code>/health</code></b> — এখন সবসময় <code>ok</code> ফেরায়; Redis down থাকলেও readiness probe পাশ, K8s ভাঙা pod-এ traffic পাঠায়। <i>ফিক্স:</i> readiness = dependency ping (liveness আলাদা ও হালকা রাখো যাতে restart loop না হয়)।</li>
+      <li><b>Async workers</b> — long agent run বা batch embed request thread ও socket আটকে রাখে (timeout/scaling সমস্যা)। <i>ফিক্স:</i> BullMQ queue + worker pod, client-কে job id দিয়ে poll/webhook।</li>
+    </ul>
+
+    <div class="gap-h"><span class="dot" style="background:#CA8A04"></span>Polish</div>
+    <ul class="gap-list">
+      <li><b>API hygiene</b> — <code>/v1</code> versioning (breaking change ছাড়া evolve), idempotency key (double-charge/double-submit আটকায়), correlation/request ID (log+trace জোড়া লাগাতে)। ছোট কাজ, কিন্তু পরে retrofit করা কঠিন।</li>
+      <li><b>Logging + docs + tracing</b> — structured logger (pino) level + PII-scrub সহ; OpenAPI spec (zod-to-openapi) দিয়ে হারানো <code>/docs</code> ফেরানো; OTel দিয়ে request → OpenAI/Redis span — "কেন ধীর" তার উত্তর।<span class="flag">OTel Phase 10-এ flagged</span></li>
+      <li><b>Test depth</b> — unit ছাড়াও real Redis/DB নিয়ে integration, staging-এ smoke test, canary (Argo Rollouts) দিয়ে ধীরে rollout, আর labelled set দিয়ে agent eval (quality regression ধরতে)।<span class="flag">eval Phase 10-এ flagged</span></li>
+    </ul>
+  </div>
+
+  <div class="sec-label">Run it for real</div>
+  <h2 class="sec-title">এটা চালাতে কী লাগবে</h2>
+  <p class="sec-sub">সবচেয়ে জরুরি কথা: কোনো GPU বা বড় মেশিন লাগবে না। ভারী AI কাজটা (LLM-এর হিসাব) OpenAI-র সার্ভারে হয় — তোমার সার্ভার শুধু request পাঠায়, উত্তর আনে। আসল খরচ সার্ভার নয়, OpenAI-র token বিল।</p>
+
+  <div class="deploy-card">
+    <span class="tag">KEYS &amp; CREDENTIALS</span>
+    <h3>যা যা key লাগবে</h3>
+    <div class="spec">
+      <div class="r"><span class="k">OPENAI_API_KEY<span class="req">required</span></span><span class="v">platform.openai.com · chat + embedding</span></div>
+      <div class="r"><span class="k">X-API-Key (গ্রাহকের)</span><span class="v">তোমার নিজের · auth.js / DB</span></div>
+      <div class="r"><span class="k">domain + TLS</span><span class="v">শুধু production</span></div>
+      <div class="r"><span class="k">GHCR access</span><span class="v">CI-তে GITHUB_TOKEN স্বয়ংক্রিয়</span></div>
+    </div>
+    <p>একটাই external key বাধ্যতামূলক — <code>OPENAI_API_KEY</code>, যা দিয়ে chat ও embedding দুটোই চলে। অ্যাকাউন্টে billing/credit যোগ করা থাকতে হবে, নইলে key কাজ করবে না।</p>
+  </div>
+
+  <div class="deploy-card">
+    <span class="tag">SCENARIO A · DOCKER COMPOSE</span>
+    <h3>এক সার্ভার — শুরু বা কম ট্রাফিক</h3>
+    <div class="spec">
+      <div class="r"><span class="k">CPU</span><span class="v">১ vCPU (আরামে ২)</span></div>
+      <div class="r"><span class="k">RAM</span><span class="v">১ GB (আরামে ২)</span></div>
+      <div class="r"><span class="k">Disk</span><span class="v">১০–২০ GB SSD</span></div>
+      <div class="r"><span class="k">OS + tooling</span><span class="v">Linux · Docker · Compose</span></div>
+      <div class="r"><span class="k">নেটওয়ার্ক</span><span class="v">outgoing → api.openai.com</span></div>
+    </div>
+    <p>Redis কম্পোজ নিজেই চালায়, আলাদা কিছু না। যেকোনো ছোট VPS (DigitalOcean / Hetzner / Lightsail) যথেষ্ট। চালাও: <code>.env</code>-এ key বসিয়ে <code>docker compose up --build</code>।</p>
+  </div>
+
+  <div class="deploy-card">
+    <span class="tag">SCENARIO B · KUBERNETES</span>
+    <h3>Production — একাধিক গ্রাহক ও স্কেল</h3>
+    <div class="spec">
+      <div class="r"><span class="k">API pods (৩ কপি)</span><span class="v">~0.1 vCPU / 256 MB each</span></div>
+      <div class="r"><span class="k">Redis</span><span class="v">~0.05 vCPU / 64 MB</span></div>
+      <div class="r"><span class="k">Prometheus + Grafana</span><span class="v">~১–২ GB RAM (সবচেয়ে ভারী)</span></div>
+      <div class="r"><span class="k">মোট cluster</span><span class="v">~৪ vCPU / ৮ GB · ২ node</span></div>
+    </div>
+    <p>আলাদা install করতে হবে: <code>ingress-nginx</code> · <code>cert-manager</code> (TLS) · <code>ArgoCD</code> · <code>kube-prometheus-stack</code>। secret বানাও <code>kubectl create secret</code> দিয়ে। সতর্কতা: in-cluster Redis ephemeral — durable billing চাইলে managed Redis বা PostgreSQL।</p>
+  </div>
+
+  <div class="deploy-card">
+    <span class="tag">QUICK START</span>
+    <h3>শুরুর চেকলিস্ট (Scenario A)</h3>
+    <ul class="checklist">
+      <li>একটা ছোট Linux VPS (২ vCPU / ২ GB)</li>
+      <li>Docker + Docker Compose ইনস্টল</li>
+      <li>OpenAI অ্যাকাউন্ট + billing + একটা API key</li>
+      <li><code>.env</code>-এ OPENAI_API_KEY বসানো</li>
+      <li><code>docker compose up --build</code></li>
+    </ul>
+  </div>
+
+  <div class="sec-label">Your learning framework</div>
+  <h2 class="sec-title">For every topic, cover all 17</h2>
+  <p class="sec-sub">The template you wrote — kept intact.</p>
+  <div class="grid">
+<div class="pt"><span class="n">01</span><span class="t">What is it?</span></div><div class="pt"><span class="n">02</span><span class="t">Why do we need it?</span></div><div class="pt"><span class="n">03</span><span class="t">Real business problem</span></div><div class="pt"><span class="n">04</span><span class="t">Internal working</span></div><div class="pt"><span class="n">05</span><span class="t">Architecture diagram</span></div><div class="pt"><span class="n">06</span><span class="t">Request flow diagram</span></div><div class="pt"><span class="n">07</span><span class="t">Python example</span></div><div class="pt"><span class="n">08</span><span class="t">Node.js example</span></div><div class="pt"><span class="n">09</span><span class="t">Docker example</span></div><div class="pt"><span class="n">10</span><span class="t">Kubernetes example</span></div><div class="pt"><span class="n">11</span><span class="t">Hands-on lab</span></div><div class="pt"><span class="n">12</span><span class="t">Common errors</span></div><div class="pt"><span class="n">13</span><span class="t">Troubleshooting guide</span></div><div class="pt"><span class="n">14</span><span class="t">Production best practices</span></div><div class="pt"><span class="n">15</span><span class="t">Interview questions</span></div><div class="pt"><span class="n">16</span><span class="t">Knowledge quiz</span></div><div class="pt"><span class="n">17</span><span class="t">How it fits the final project</span></div></div>
+  <footer>
+    Finish line: a production AI SaaS platform — built, deployed, monitored, scaled &amp; maintained.<br>
+    All ten phases are live with code — a complete production AI SaaS.
+  </footer>
+</div>
+<script>
+  document.querySelectorAll('.phase.has-lesson .card').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if (e.target.closest('a')) return;
+      card.closest('.phase').classList.toggle('open');
+    });
+  });
+
+  (function(){
+    var btn = document.getElementById('themeToggle');
+    function sync(){
+      var dark = document.documentElement.classList.contains('dark');
+      btn.querySelector('.ic').textContent = dark ? '☀' : '☾';
+      btn.querySelector('.lbl').textContent = dark ? 'Light' : 'Dark';
+    }
+    sync();
+    btn.addEventListener('click', function(){
+      var dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      sync();
+    });
+    // Follow system changes only while the user hasn't picked manually.
+    window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function(e){
+      try { if (localStorage.getItem('theme')) return; } catch (err) {}
+      document.documentElement.classList.toggle('dark', e.matches);
+      sync();
+    });
+  })();
+</script>
+</body></html>
